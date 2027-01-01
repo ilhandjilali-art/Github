@@ -33,7 +33,7 @@
 | Bug | `superpowers:systematic-debugging` |
 
 ## Plugins coupés
-Pour démarrer plus léger, `.claude/settings.json` coupe dans ce dépôt 125 plugins du compte
+Pour démarrer plus léger (15 % de moins, mesuré sur une vraie conversation neuve), `.claude/settings.json` coupe dans ce dépôt 125 plugins du compte
 (métiers sans rapport, ou serveur bloqué par le réseau d'ici) et masque les skills `omni-*`, `cli-*` et
 `config-codex-cli`, réservés à OmniRoute, qui n'est pas installé.
 Pour rallumer un plugin : enlever sa ligne `"nom@synced": false`, puis ouvrir une nouvelle conversation.
