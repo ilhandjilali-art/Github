@@ -24,19 +24,25 @@
 | Idée ou plan de business | `founder-plan`, `founder-pricing`, `founder-cfo` |
 | Publicité, réseaux sociaux | `copywriting:copywriting`, `creer-visuel-pub:creer-visuel-pub`, `creer-pub-video:creer-pub-video` |
 | Vidéo animée | `hyperframes` |
+| Vidéo envoyée par l'utilisateur | `lire-video:lire-video` (image et son) |
+| Refaire le mouvement 3D d'une vidéo | `mouvement-3d-video` |
 | Word, Excel, PowerPoint, PDF | `anthropic-skills:docx`, `:xlsx`, `:pptx`, `:pdf` |
 | Recherche approfondie | `anthropic-skills:deep-research` |
 | Cours, examens, SAE | `revision-examens:revision-examens`, `sae-but:sae-but` |
 | Base de données, back-end | `supabase` |
 | Bug | `superpowers:systematic-debugging` |
 
-Les skills `omni-*`, `cli-*` et `config-codex-cli` ne servent qu'à piloter un serveur OmniRoute.
-Il n'est pas installé : les ignorer sauf si l'utilisateur parle d'OmniRoute.
+## Plugins coupés
+Pour démarrer deux fois plus léger, `.claude/settings.json` coupe dans ce dépôt 125 plugins du compte
+(métiers sans rapport, ou serveur bloqué par le réseau d'ici) et masque les skills `omni-*`, `cli-*` et
+`config-codex-cli`, réservés à OmniRoute, qui n'est pas installé.
+Pour rallumer un plugin : enlever sa ligne `"nom@synced": false`, puis ouvrir une nouvelle conversation.
 
 ## Outils ajoutés par le script de l'environnement
 S'ils manquent, les installer (apt et pip sont accessibles).
 - Texte dans une image : `tesseract image.png - -l fra` (aussi `eng`, `ara`)
-- Audio vers texte : `faster-whisper`, modèle `base`, `device="cpu"`, `compute_type="int8"`
+- Audio vers texte : `faster-whisper`, modèle `large-v3-turbo`, `device="cpu"`, `compute_type="int8"`
+  (testé en français : trois fois moins d'erreurs que `base` sur de la parole lue)
 - PDF : `qpdf`, `gs`, `pdftotext` ; création soignée avec le module Python `typst`
 - Données : `duckdb`, `pandas`, `scikit-learn`, `statsmodels`, `scipy`, `sympy`
 - Graphiques et images : `matplotlib`, `plotly`, `graphviz`, `cv2`, `exiftool`
@@ -47,5 +53,6 @@ Pièges déjà rencontrés :
 - `duckdb` récent : `.fetchall()` sur une relation, `.fetchone()` n'existe plus.
 
 ## Mémoire
-Quand l'utilisateur corrige quelque chose ou qu'un piège coûte du temps, ajouter une ligne ici.
-Garder ce fichier court et supprimer ce qui n'est plus vrai.
+- Ce dépôt est public : n'y écrire ni information personnelle, ni détail d'un projet privé.
+- Préférences et projets de l'utilisateur : dans son carnet privé, tenu avec le plugin `memoire-perso`.
+- Piège technique de ce dépôt : ajouter une ligne ici. Garder ce fichier court, supprimer ce qui n'est plus vrai.
