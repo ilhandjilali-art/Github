@@ -181,7 +181,7 @@
       if (v) un('[data-id]', f).value = v.id;
       const s = vs.reduce((t, x) => t + (x ? x.p : 0), 0);
       if (!ok) lib.textContent = 'Indisponible';
-      else if (D.duo && vs.length === 2) lib.innerHTML = `Ajouter 2 bracelets · ${prix(s - D.duo.remise)} <s>${prix(s)}</s>`;
+      else if (D.duo && vs.length === 2) lib.innerHTML = `Ajouter le duo · ${prix(s - D.duo.remise)} <s>${prix(s)}</s>`;
       else lib.textContent = (D.duo ? 'Ajouter 1 bracelet · ' : 'Ajouter au panier · ') + prix(s);
       bouton.disabled = !ok;
       const px = un('[data-prix]', f);
