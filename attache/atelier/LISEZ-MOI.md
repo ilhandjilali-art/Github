@@ -26,3 +26,18 @@ Clés d'une modification : `c:<champ>` (texte ou photo, `null` = origine), `s:<b
 Une photo envoyée par la personne vaut `blob:<id>` tant qu'elle n'est pas sur Shopify.
 
 Sur Shopify, tout est dans le champ `attache.contenu` de la boutique et `attache.fiche` de chaque produit.
+
+## Passage automatique
+
+À chaque passage, dans cet ordre, en relisant toujours avant d'écrire (`compareDigest` sur Shopify, `ifVersion` dans la base de la page).
+
+1. Photos : chaque modification `c:<champ>` = `blob:<id>` de `boutique/brouillon`. Lire la photo avec `read_asset`, l'envoyer dans les fichiers Shopify, puis :
+   - `attache.contenu[<champ>]` = son adresse `cdn.shopify.com` ;
+   - ajouter `{ f: <nom du fichier>, id, u: <adresse> }` à `boutique/photos.liste` ;
+   - même valeur dans `boutique/publie.contenu`, avec `maj` à jour ;
+   - retirer cette modification de `boutique/brouillon`.
+2. Demandes avec `etat: 'à faire'`, de la plus ancienne à la plus récente :
+   - `type: 'publication'` : envoyer `boutique/brouillon` à Shopify comme le fait `src/shopify.js`, mettre à jour `boutique/publie`, retirer du brouillon ce qui est passé ;
+   - `type: 'texte'` : faire ce qui est demandé, de préférence par `attache.contenu` ou la fiche du bijou, pour que l'aperçu reste juste ;
+   - puis `etat: 'fait'` et `reponse` en une phrase simple.
+3. Après un changement du thème lui-même : relancer `construit.js` et `construit-atelier.js`, puis renvoyer seulement les fichiers changés de `site/`.
