@@ -82,7 +82,7 @@
         ouvre('panier');
       } catch (x) {
         const t = un('span', a), av = t.textContent;
-        t.textContent = 'Indisponible';
+        t.textContent = 'Épuisé';
         setTimeout(() => (t.textContent = av), 2500);
       }
       a.classList.remove('est-charge');
@@ -161,6 +161,31 @@
       const o = tous('[data-option]', f).map((g) => un('input:checked', g)?.value);
       return [o.length ? D.v.find((v) => o.every((x, k) => v.o[k] === x)) : D.v[0]];
     };
+    /* combien de fois ce choix peut encore être commandé ; null = stock non suivi */
+    const reste = (vs) => {
+      const n = {};
+      vs.forEach((x) => { if (x) n[x.id] = (n[x.id] || 0) + 1; });
+      const l = vs.filter((x) => x && x.q != null).map((x) => Math.floor(Math.max(0, x.q) / n[x.id]));
+      return l.length ? Math.min(...l) : null;
+    };
+    const dernier = (vs) => vs.length === 2 && vs[0] && vs[0] === vs[1] && vs[0].q === 1;
+    const stock = (vs, r, ok) => {
+      const s = un('[data-stock]', f);
+      if (!s) return;
+      const u = D.duo && vs.length === 2 ? 'duo' : s.dataset.unite, bas = ok && r !== null && r <= +s.dataset.stock;
+      const un1 = { paire: 'une paire disponible', duo: 'un duo disponible' }[u] || 'un seul disponible';
+      s.textContent = !vs.every(Boolean) ? 'Indisponible'
+        : !ok ? (dernier(vs) ? 'Il ne reste qu’un bracelet dans ce coloris' : 'Épuisé')
+        : !bas ? 'Disponible'
+        : r === 1 ? 'Plus qu’' + un1 : `Plus que ${r} ${u ? u + 's ' : ''}disponibles`;
+      s.classList.toggle('est-bas', bas);
+      s.classList.toggle('est-vide', !ok);
+    };
+    const epuises = () => {
+      if (D.duo) return tous('[data-piece] input', f).forEach((i) => (i.disabled = !parId(i.value)?.a));
+      const g = tous('[data-option]', f), o = g.map((x) => un('input:checked', x)?.value);
+      g.forEach((x, k) => tous('input', x).forEach((i) => i.closest('label').classList.toggle('est-vide', !D.v.some((v) => v.a && v.o.every((y, j) => y === (j === k ? i.value : o[j]))))));
+    };
     const texte = (t) => {
       const c = champs[+t.dataset.texte], i = c && un('input', c);
       const v = i?.value.trim(), m = (v || i?.placeholder.replace('ex. ', '') || '').toUpperCase();
@@ -172,7 +197,7 @@
     };
     const apercu = () => ap && tous('[data-texte]', ap).forEach(texte);
     const maj = (montre) => {
-      const vs = choix(), v = vs[0], ok = vs.every((x) => x && x.a);
+      const vs = choix(), v = vs[0], r = reste(vs), ok = vs.every((x) => x && x.a) && r !== 0;
       tous('fieldset', f).forEach((g) => { const r = un('input:checked', g), nm = un('[data-nom]:not(input)', g); if (r?.dataset.nom && nm) nm.textContent = r.dataset.nom; });
       if (D.duo) {
         tous('[data-lot]', f).forEach((l) => l.toggleAttribute('data-choisi', +l.dataset.lot === lot()));
@@ -180,7 +205,9 @@
       }
       if (v) un('[data-id]', f).value = v.id;
       const s = vs.reduce((t, x) => t + (x ? x.p : 0), 0);
-      if (!ok) lib.textContent = 'Indisponible';
+      stock(vs, r, ok);
+      epuises();
+      if (!ok) lib.textContent = dernier(vs) ? 'Choisis un autre coloris' : vs.every(Boolean) ? 'Épuisé' : 'Indisponible';
       else if (D.duo && vs.length === 2) lib.innerHTML = `Ajouter le duo · ${prix(s - D.duo.remise)} <s>${prix(s)}</s>`;
       else lib.textContent = (D.duo ? 'Ajouter 1 bracelet · ' : 'Ajouter au panier · ') + prix(s);
       bouton.disabled = !ok;

@@ -9,6 +9,30 @@
       break
     endif
   endfor
+  assign reste = 0
+  assign suivi = true
+  for v in b.variants
+    if v.inventory_management == 'shopify' and v.inventory_policy == 'deny'
+      if v.inventory_quantity > 0
+        assign reste = reste | plus: v.inventory_quantity
+      endif
+    else
+      assign suivi = false
+    endif
+  endfor
+  assign bas = shop.metafields.attache.contenu.value.stock_bas | default: settings.stock_bas | default: 20 | times: 1
+  assign dit = false
+  if settings.stock_montre
+    if b.available == false
+      assign dit = true
+    elsif suivi and reste <= bas
+      assign dit = true
+    endif
+  endif
+  assign unite = ''
+  if f.unite contains 'paire'
+    assign unite = 'paire'
+  endif
   assign im = v0.image | default: b.featured_image
   if f.photo_carte
     assign im = b.featured_image
@@ -39,11 +63,12 @@
   {%- endif -%}
   <h3><a href="{{ b.url }}" data-titre="{{ b.id }}">{{ b.title | escape }}</a></h3>
   <p data-prix="{{ b.id }}">{% render 'att-prix', n: b.price %}{%- if f.unite != blank %} <small>{{ f.unite | escape }}</small>{%- endif -%}</p>
+  {%- if dit -%}<p class="at-bj__r">{% render 'att-stock', q: reste, bas: bas, u: unite, a: b.available %}</p>{%- endif -%}
   {%- if f.perso.size > 0 or b.options.size > 1 -%}
     <a class="at-b at-b--k" href="{{ b.url }}" aria-label="Personnaliser : {{ b.title | escape }}">Personnaliser</a>
   {%- elsif v0.available -%}
     <button type="button" class="at-b at-b--k" data-ajout="{{ v0.id }}" aria-label="Ajouter au panier : {{ b.title | escape }}"><span>Ajouter au panier</span><i aria-hidden="true"></i></button>
   {%- else -%}
-    <button type="button" class="at-b at-b--k" disabled>Indisponible</button>
+    <button type="button" class="at-b at-b--k" disabled>Épuisé</button>
   {%- endif -%}
 </article>

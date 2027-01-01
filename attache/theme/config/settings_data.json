@@ -10,7 +10,11 @@
     "couleur_nuit": "#18211a",
     "couleur_accent": "#7a5a1e",
     "police_titre": "playfair_display_n5",
-    "police_texte": "jost_n4"
+    "police_texte": "jost_n4",
+    "attente_min": 4,
+    "attente_max": 7,
+    "stock_montre": true,
+    "stock_bas": 20
   },
   "presets": {
     "Attache": {}

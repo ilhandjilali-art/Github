@@ -16,8 +16,25 @@
   endif
   assign total = p.images.size
   assign sku = f.apercu.prefixe
-  assign dl1 = f.delai[0]
-  assign dl2 = f.delai[1]
+  assign w1 = c.attente_min | default: settings.attente_min | default: 0
+  assign w2 = c.attente_max | default: settings.attente_max | default: 0
+  assign bas = c.stock_bas | default: settings.stock_bas | default: 20 | times: 1
+  assign unite = ''
+  if f.unite contains 'paire'
+    assign unite = 'paire'
+  endif
+  assign q0 = nil
+  assign cq = ''
+  if v0.inventory_management == 'shopify' and v0.inventory_policy == 'deny'
+    assign q0 = v0.inventory_quantity
+    if q0 < 1
+      assign cq = ' est-vide'
+    elsif q0 <= bas
+      assign cq = ' est-bas'
+    endif
+  endif
+  assign dl1 = f.delai[0] | plus: w1
+  assign dl2 = f.delai[1] | plus: w2
 -%}
 {%- if p != blank -%}
 <section class="at-p" data-s="{{ k }}" data-produit="{{ p.id }}" id="acheter">
@@ -149,9 +166,9 @@
                     {%- when 'photo' -%}
                       <span class="at-g__ph"><input id="{{ qid }}" type="file" name="properties[{{ q.n | escape }}]" accept="image/jpeg,image/png,image/webp,image/heic"{% unless q.opt %} required{% endunless %} aria-describedby="{{ qid }}-e"><span data-vue>{% render 'att-icone', i: 'photo' %}<b>Choisir ma photo</b></span></span>
                     {%- when 'lettre' -%}
-                      <select id="{{ qid }}" name="properties[{{ q.n | escape }}]"{% unless q.opt %} required{% endunless %} aria-describedby="{{ qid }}-e"><option value="">Choisir</option>{%- assign abc = 'A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z' | split: ',' -%}{%- for a in abc -%}<option>{{ a }}</option>{%- endfor -%}</select>
+                      <select id="{{ qid }}" name="properties[{{ q.n | escape }}]"{% unless q.opt %} required{% endunless %} aria-describedby="{{ qid }}-e"><option value="">Choisir</option>{%- assign abc = 'A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z' | split: ',' -%}{%- for a in abc -%}{%- unless q.sans contains a -%}<option>{{ a }}</option>{%- endunless -%}{%- endfor -%}</select>
                     {%- when 'choix' -%}
-                      <select id="{{ qid }}" name="properties[{{ q.n | escape }}]" required aria-describedby="{{ qid }}-e">{%- for a in q.choix -%}<option>{{ a | escape }}</option>{%- endfor -%}</select>
+                      <select id="{{ qid }}" name="properties[{{ q.n | escape }}]" required aria-describedby="{{ qid }}-e">{%- for a in q.choix -%}{%- unless q.sans contains a -%}<option>{{ a | escape }}</option>{%- endunless -%}{%- endfor -%}</select>
                     {%- else -%}
                       <input id="{{ qid }}" type="text" name="properties[{{ q.n | escape }}]" maxlength="{{ q.max | default: 12 }}" placeholder="ex. {{ q.ex | escape }}" autocomplete="off" autocapitalize="{% if q.maj %}characters{% else %}words{% endif %}" spellcheck="false"{% if q.maj %} data-maj{% endif %}{% unless q.opt %} required{% endunless %} aria-describedby="{{ qid }}-e">
                       <small class="at-g__k" aria-hidden="true"><span data-compte>0</span> / {{ q.max | default: 12 }}</small>
@@ -163,27 +180,28 @@
             {%- if f.perso_note != blank -%}<p class="at-g__n">{{ f.perso_note | escape }}</p>{%- endif -%}
           </fieldset>
         {%- endif -%}
+        {%- if settings.stock_montre -%}<p class="at-p__k{{ cq }}" data-stock="{{ bas }}" data-unite="{{ unite }}" aria-live="polite">{% render 'att-stock', q: q0, bas: bas, u: unite, a: v0.available %}</p>{%- endif -%}
         <p class="at-p__e" data-erreur role="alert" hidden></p>
         <button class="at-b at-b--l" type="submit" name="add" data-acheter{% unless v0.available %} disabled{% endunless %}>
-          <span data-bouton>{%- if v0.available -%}{%- if duo -%}Ajouter 1 bracelet · {% render 'att-prix', n: v0.price %}{%- else -%}Ajouter au panier · {% render 'att-prix', n: v0.price %}{%- endif -%}{%- else -%}Indisponible{%- endif -%}</span><i aria-hidden="true"></i>
+          <span data-bouton>{%- if v0.available -%}{%- if duo -%}Ajouter 1 bracelet · {% render 'att-prix', n: v0.price %}{%- else -%}Ajouter au panier · {% render 'att-prix', n: v0.price %}{%- endif -%}{%- else -%}Épuisé{%- endif -%}</span><i aria-hidden="true"></i>
         </button>
         {%- if f.delai -%}
           {%- liquid
-            assign j1 = f.delai[0] | times: 86400
-            assign j2 = f.delai[1] | times: 86400
+            assign j1 = dl1 | times: 86400
+            assign j2 = dl2 | times: 86400
             assign d1 = 'now' | date: '%s' | plus: j1 | date: '%d/%m'
             assign d2 = 'now' | date: '%s' | plus: j2 | date: '%d/%m'
           -%}
           <div class="at-p__d">{% render 'att-icone', i: 'camion' %}<p><small>Livraison estimée :</small><b data-dates>entre le {{ d1 }} et le {{ d2 }}</b></p></div>
         {%- endif -%}
         <p class="at-p__r"><span>Livraison suivie</span>{% if f.grave %}<span>Fait pour toi</span>{% else %}<span>Retour 14 jours</span>{% endif %}<span>Défaut remplacé</span></p>
-        <script type="application/json" data-donnees>{"p":{{ p.id }},"titre":{{ p.title | json }},"duo":{{ duo | json }},"v":[{%- for v in p.variants -%}{"id":{{ v.id }},"t":{{ v.title | json }},"o":{{ v.options | json }},"p":{{ v.price }},"a":{{ v.available }},"h":{{ v.title | handleize | json }},"m":{{ v.featured_image.id | json }},"i":{{ v.image | default: p.featured_image | image_url: width: 140 | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}</script>
+        <script type="application/json" data-donnees>{"p":{{ p.id }},"titre":{{ p.title | json }},"duo":{{ duo | json }},"v":[{%- for v in p.variants -%}{"id":{{ v.id }},"t":{{ v.title | json }},"o":{{ v.options | json }},"p":{{ v.price }},"a":{{ v.available }},"q":{% if v.inventory_management == 'shopify' and v.inventory_policy == 'deny' %}{{ v.inventory_quantity }}{% else %}null{% endif %},"h":{{ v.title | handleize | json }},"m":{{ v.featured_image.id | json }},"i":{{ v.image | default: p.featured_image | image_url: width: 140 | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}</script>
       {%- endform -%}
       <div class="at-p__txt" data-p="description">{{ p.description }}</div>
       {%- if f.points.size > 0 -%}<ul class="at-p__l" data-p="points">{%- for x in f.points -%}<li>{{ x | escape }}</li>{%- endfor -%}</ul>{%- endif -%}
       <div class="at-acc">
         {%- if f.matiere != blank -%}<details open><summary>{% render 'att-icone', i: 'feuille' %}<span>Matière et port au quotidien</span><i aria-hidden="true"></i></summary><p data-p="matiere">{{ f.matiere | escape | newline_to_br }}</p></details>{%- endif -%}
-        <details><summary>{% render 'att-icone', i: 'camion' %}<span>Livraison</span><i aria-hidden="true"></i></summary><p><span data-e="{{ k }}_acc_livraison">{% render 'att-t', c: c, k: k, s: st, n: 'acc_livraison' %}</span>{%- if f.delai %} Pour ce bijou, compte {{ f.delai[0] }} à {{ f.delai[1] }} jours entre ta commande et ta boîte aux lettres.{%- endif -%}</p></details>
+        <details><summary>{% render 'att-icone', i: 'camion' %}<span>Livraison</span><i aria-hidden="true"></i></summary><p><span data-e="{{ k }}_acc_livraison">{% render 'att-t', c: c, k: k, s: st, n: 'acc_livraison' %}</span>{%- if f.delai %} Pour ce bijou, compte {{ dl1 }} à {{ dl2 }} jours entre ta commande et ta boîte aux lettres.{%- endif -%}</p></details>
         <details><summary>{% render 'att-icone', i: 'bouclier' %}<span>Garantie et retours</span><i aria-hidden="true"></i></summary><p>{%- if f.grave -%}<span data-e="{{ k }}_acc_grave">{% render 'att-t', c: c, k: k, s: st, n: 'acc_grave' %}</span>{%- else -%}<span data-e="{{ k }}_acc_retour">{% render 'att-t', c: c, k: k, s: st, n: 'acc_retour' %}</span>{%- endif -%}</p></details>
       </div>
     </div>

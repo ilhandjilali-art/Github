@@ -106,8 +106,14 @@
     },
     /* enlève du brouillon ce qui est déjà en ligne */
     range() { if (this.connu) for (const c in this.delta) if (pareil(this.delta[c], this.enLigne(c))) delete this.delta[c]; },
-    gain(id, prix) { const c = this.couts?.produits?.[id]; return c ? Math.round(prix * 0.86 - c.cout * 100) : null; },
-    gainDuo(prix) { return this.couts?.duo ? Math.round((prix * 2 - this.principal.remise) * 0.86 - this.couts.duo * 100) : null; },
+    /* ce que le client paie : sous le seuil, il ajoute la livraison */
+    encaisse(prix) { return prix + (prix < B.port.offert ? B.port.prix : 0); },
+    /* ce qu'il en reste après la carte (1,5 % + 0,25 €) et les cotisations (12,4 %) */
+    net(total) { return total * 0.861 - 25; },
+    gain(id, prix) { const c = this.couts?.produits?.[id]; return c ? Math.round(this.net(this.encaisse(prix)) - c.cout * 100) : null; },
+    gainDuo(prix) { return this.couts?.duo ? Math.round(this.net(this.encaisse(prix * 2 - this.principal.remise)) - this.couts.duo * 100) : null; },
+    /* stock du fournisseur, par coloris : [[nom, quantité ou null], …] */
+    stock(id) { return this.infos?.stock?.[id] || []; },
   });
   E.dbPret = new Promise((r) => (E.dbResout = r));
   addEventListener('visibilitychange', () => { if (document.hidden && E.sale) { clearTimeout(E.minuteur); E.ecrit(); } });

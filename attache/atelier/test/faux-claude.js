@@ -23,7 +23,7 @@
   const shop = () => {
     if (M.shopify) return M.shopify;
     const B = window.BOUTIQUE;
-    return (M.shopify = { contenu: null, v: 1, produits: B.produits.map((p) => ({ id: 'gid://shopify/Product/' + p.id, title: p.titre, status: 'ACTIVE', descriptionHtml: p.description, fiche: { promesse: p.promesse, points: p.points, matiere: p.matiere, duo: { remise: p.remise }, garde: 'moi' }, v: 1, variants: p.variantes.map((v) => ({ id: 'gid://shopify/ProductVariant/' + v.id, price: (p.prix / 100).toFixed(2) })) })) });
+    return (M.shopify = { contenu: null, v: 1, produits: B.produits.map((p) => ({ id: 'gid://shopify/Product/' + p.id, title: p.titre, status: 'ACTIVE', descriptionHtml: p.description, fiche: { promesse: p.promesse, points: p.points, matiere: p.matiere, duo: { remise: p.remise }, garde: 'moi' }, v: 1, variants: p.variantes.map((v, i) => ({ id: 'gid://shopify/ProductVariant/' + v.id, title: v.t || 'Default Title', price: (p.prix / 100).toFixed(2), inventoryPolicy: 'DENY', inventoryQuantity: M.stock?.[p.id]?.[i] ?? 1234 })) })) });
   };
   const gs = () => sessionStorage.setItem('fauxs', JSON.stringify(M.shopify));
   const mcp = {
@@ -33,7 +33,8 @@
       if (M.panne === 'shopify') throw { code: 'server_not_connected', message: 'x' };
       if (M.panne === 'refus' && outil === 'graphql_mutation') throw { code: 'blocked_by_policy', message: 'x' };
       const s = shop(); let data;
-      if (query.startsWith('query')) data = { shop: { id: 'gid://shopify/Shop/1', metafield: s.contenu ? { value: JSON.stringify(s.contenu), compareDigest: 'd' + s.v } : null }, onlineStore: { passwordProtection: { enabled: true } }, ordersCount: { count: 0 }, themes: { nodes: [{ name: 'Attache' }] }, products: { nodes: s.produits.map((p) => ({ id: p.id, title: p.title, status: p.status, descriptionHtml: p.descriptionHtml, metafield: { value: JSON.stringify(p.fiche), compareDigest: 'p' + p.v }, variants: { nodes: p.variants } })) } };
+      if (query.startsWith('query Commandes')) data = { shop: { id: 'gid://shopify/Shop/1' }, orders: { nodes: copie(M.commandes || []) } };
+      else if (query.startsWith('query')) data = { shop: { id: 'gid://shopify/Shop/1', plan: { publicDisplayName: M.forfait || 'Advanced' }, metafield: s.contenu ? { value: JSON.stringify(s.contenu), compareDigest: 'd' + s.v } : null }, onlineStore: { passwordProtection: { enabled: true } }, ordersCount: { count: (M.commandes || []).length }, aFaire: { count: (M.commandes || []).filter((o) => o.displayFinancialStatus === 'PAID' && o.displayFulfillmentStatus !== 'FULFILLED' && !o.tags.includes('commande-fournisseur')).length }, themes: { nodes: [{ name: 'Attache' }] }, products: { nodes: s.produits.map((p) => ({ id: p.id, title: p.title, status: p.status, descriptionHtml: p.descriptionHtml, metafield: { value: JSON.stringify(p.fiche), compareDigest: 'p' + p.v }, variants: { nodes: p.variants } })) } };
       else {
         if (M.avant) { const f = M.avant; M.avant = null; f(s); }
         data = {}; const refus = [];
@@ -47,6 +48,10 @@
           } else if (op === 'productVariantsBulkUpdate') {
             if (M.prixRefuse === a) { non('Le prix doit être supérieur ou égal à 0'); continue; }
             const q = s.produits.find((y) => y.id === a); for (const v of b) q.variants.find((y) => y.id === v.id).price = v.price;
+          } else if (op === 'tagsAdd' || op === 'tagsRemove') {
+            const o = (M.commandes || []).find((y) => y.id === a);
+            if (!o || M.etiquetteRefuse) { non('La commande est introuvable'); continue; }
+            o.tags = op === 'tagsAdd' ? [...new Set([...o.tags, ...b])] : o.tags.filter((e) => !b.includes(e));
           } else if (op === 'productUpdate') Object.assign(s.produits.find((y) => y.id === a.id), a);
           else throw new Error('écriture inconnue ' + op);
         }

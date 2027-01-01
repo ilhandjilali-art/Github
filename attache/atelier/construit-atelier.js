@@ -76,6 +76,7 @@ photos.push({ n: 'logo', a: 'Logo Attache', g: 'logo', u: CDN + D.P.logo }, { n:
 const S = JSON.parse(fs.readFileSync(B + '/theme/config/settings_data.json')).current;
 const donnees = {
   vues, blocs, champs, photos,
+  port: { prix: 490, offert: 3290 }, attente: [S.attente_min, S.attente_max], stockBas: S.stock_bas,
   couleurs: { fond: S.couleur_fond, beige: S.couleur_beige, vert: S.couleur_vert, bouton: S.couleur_bouton, accent: S.couleur_accent },
   produits: r.prods.map((x, i) => ({ id: String(x.id), vue: 'p-' + x.handle, handle: x.handle, principal: !i, titre: x.title, prix: x.price, remise: D.produits[i].fiche.duo?.remise || 0, unite: D.produits[i].fiche.unite || '', promesse: D.produits[i].fiche.promesse, description: x.description, points: D.produits[i].fiche.points || [], matiere: D.produits[i].fiche.matiere || '', photo: court(x.featured_image.f) === 'carte' ? 'p01' : x.images[0].f, photos: D.produits[i].photos.map((a) => a.f), variantes: x.variants.map((v) => ({ id: v.id, t: x.has_only_default_variant ? '' : v.title, i: (v.image || x.featured_image).f })) })),
 };

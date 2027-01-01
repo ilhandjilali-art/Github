@@ -1,12 +1,15 @@
 /* Lien avec Shopify : lire ce qui est en ligne, publier tes changements, vérifier */
 (() => {
   const E = AT.etat, B = window.BOUTIQUE;
-  const LIT = `query Boutique { shop { id metafield(namespace: "attache", key: "contenu") { value compareDigest } } onlineStore { passwordProtection { enabled } } ordersCount { count } themes(first: 10, roles: [MAIN]) { nodes { name } } products(first: 60, query: "tag:attache") { nodes { id title status descriptionHtml metafield(namespace: "attache", key: "fiche") { value compareDigest } variants(first: 60) { nodes { id price } } } } }`;
-  /* les trois sortes d'écriture : appel, types des variables, champs d'erreur à lire */
+  const LIT = `query Boutique { shop { id plan { publicDisplayName } metafield(namespace: "attache", key: "contenu") { value compareDigest } } onlineStore { passwordProtection { enabled } } ordersCount { count } aFaire: ordersCount(query: "financial_status:paid AND fulfillment_status:unfulfilled AND -tag:'commande-fournisseur'") { count } themes(first: 10, roles: [MAIN]) { nodes { name } } products(first: 60, query: "tag:attache") { nodes { id title status descriptionHtml metafield(namespace: "attache", key: "fiche") { value compareDigest } variants(first: 60) { nodes { id title price inventoryQuantity inventoryPolicy } } } } }`;
+  const COMMANDES = `query Commandes { shop { id } orders(first: 50, sortKey: CREATED_AT, reverse: true) { nodes { id name createdAt cancelledAt tags displayFinancialStatus displayFulfillmentStatus currentTotalPriceSet { shopMoney { amount } } shippingAddress { name address1 address2 zip city country phone } lineItems(first: 20) { nodes { title variantTitle quantity customAttributes { key value } product { id } variant { id } } } transactions(first: 10) { kind status processedAt } } } }`;
+  /* les sortes d'écriture : appel, types des variables, champs d'erreur à lire */
   const FORMES = {
     champs: ['metafieldsSet(metafields: $A)', { A: '[MetafieldsSetInput!]!' }, 'field message code'],
     prix: ['productVariantsBulkUpdate(productId: $A, variants: $B)', { A: 'ID!', B: '[ProductVariantsBulkInput!]!' }, 'field message'],
     fiche: ['productUpdate(product: $A)', { A: 'ProductUpdateInput!' }, 'field message'],
+    etiquette: ['tagsAdd(id: $A, tags: $B)', { A: 'ID!', B: '[String!]!' }, 'field message'],
+    retire: ['tagsRemove(id: $A, tags: $B)', { A: 'ID!', B: '[String!]!' }, 'field message'],
   };
 
   const pasIci = 'La connexion à Shopify n’est pas disponible ici.';
@@ -62,16 +65,17 @@
   const json = (t) => { try { return JSON.parse(t || '{}') || {}; } catch { return {}; } };
 
   const lis = async () => {
-    const d = await appelle('graphql_query', LIT), produits = {}, brut = {};
+    const d = await appelle('graphql_query', LIT), produits = {}, brut = {}, stock = {};
     for (const p of d.products.nodes) {
       const id = p.id.split('/').pop(), f = json(p.metafield?.value);
       if (!E.base[id]) continue;
+      stock[id] = p.variants.nodes.map((v) => [v.title === 'Default Title' ? '' : v.title || '', v.inventoryPolicy === 'DENY' ? v.inventoryQuantity : null]);
       brut[id] = { fiche: f, digest: p.metafield?.compareDigest ?? null, variantes: p.variants.nodes };
       produits[id] = { titre: p.title, prix: Math.round(+p.variants.nodes[0].price * 100), promesse: f.promesse || '', description: E.enTexte(p.descriptionHtml), points: f.points || [], matiere: f.matiere || '', visible: p.status === 'ACTIVE' };
     }
     return {
       live: { contenu: json(d.shop.metafield?.value), produits }, brut, boutique: d.shop.id, digest: d.shop.metafield?.compareDigest ?? null,
-      infos: { fermee: d.onlineStore?.passwordProtection?.enabled !== false, commandes: d.ordersCount?.count ?? 0, theme: d.themes?.nodes?.[0]?.name || '', quand: new Date().toISOString() },
+      infos: { fermee: d.onlineStore?.passwordProtection?.enabled !== false, commandes: d.ordersCount?.count ?? 0, aFaire: d.aFaire?.count ?? 0, forfait: d.shop.plan?.publicDisplayName || '', stock, theme: d.themes?.nodes?.[0]?.name || '', quand: new Date().toISOString() },
     };
   };
   const adopte = (x) => { E.live = x.live; E.infos = x.infos; E.relu = E.connu = true; E.range(); E.change(); try { localStorage.setItem('attache-shopify', '1'); } catch {} };
@@ -96,6 +100,21 @@
 
   AT.shopify = {
     async actualise() { const x = await lis(); adopte(x); return x; },
+    /* les 50 dernières commandes, telles quelles : elles restent dans la mémoire de la page, jamais enregistrées */
+    async commandes() {
+      const d = await appelle('graphql_query', COMMANDES), court = (g) => (g ? g.split('/').pop() : '');
+      try { localStorage.setItem('attache-shopify', '1'); } catch {}
+      return d.orders.nodes.map((o) => ({
+        id: court(o.id), nom: o.name, quand: o.createdAt, annulee: !!o.cancelledAt, paye: o.displayFinancialStatus, envoi: o.displayFulfillmentStatus, etiquettes: o.tags || [],
+        payeLe: (o.transactions || []).filter((t) => t.status === 'SUCCESS' && /^(SALE|CAPTURE)$/.test(t.kind)).map((t) => t.processedAt).sort().pop() || null,
+        total: Math.round(+o.currentTotalPriceSet.shopMoney.amount * 100), adresse: o.shippingAddress,
+        lignes: o.lineItems.nodes.map((l) => ({ produit: court(l.product?.id), variante: court(l.variant?.id), variante_t: l.variantTitle || '', titre: l.title, q: l.quantity, perso: (l.customAttributes || []).map((a) => [a.key, a.value]) })),
+      }));
+    },
+    async etiquette(id, nom, met) {
+      const [r] = await envoie([{ genre: met ? 'etiquette' : 'retire', v: () => ({ A: 'gid://shopify/Order/' + id, B: [nom] }) }]);
+      if (r) throw erreur({ message: r.message });
+    },
     dejaOk() { try { return localStorage.getItem('attache-shopify') === '1'; } catch { return false; } },
 
     /* envoie le brouillon, relit, et ne garde en attente que ce qui n'est pas passé */

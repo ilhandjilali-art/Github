@@ -1,0 +1,22 @@
+{%- comment -%} Ce qu'il reste. q = nombre en stock (vide si non suivi), bas = seuil, u = 'paire' ou vide, a = commandable {%- endcomment -%}
+{%- liquid
+  assign n = q | default: 0
+  if a == false
+    echo 'Épuisé'
+  elsif q == nil or n > bas
+    echo 'Disponible'
+  elsif n == 1
+    if u == 'paire'
+      echo 'Plus qu’une paire disponible'
+    else
+      echo 'Plus qu’un seul disponible'
+    endif
+  else
+    echo 'Plus que '
+    echo n
+    if u == 'paire'
+      echo ' paires'
+    endif
+    echo ' disponibles'
+  endif
+-%}

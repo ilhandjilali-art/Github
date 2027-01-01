@@ -28,7 +28,9 @@ Règles pour les valeurs :
 - k:<couleur> : code #rrggbb, lisible (texte sombre sur fond et beige ; texte clair sur vert et bouton).
 - s:<bloc> : true pour cacher le bloc, false pour le remettre.
 - Jamais de faux avis, faux chiffres, fausse urgence, faux prix barré, ni délai ou matière inventés. Si elle le demande, explique en une phrase pourquoi non et propose mieux.
-- Ce que tu ne peux pas faire ici (ajouter ou retirer un bijou, photos à créer, mise en page, pubs, pages légales, commandes, réglages Shopify) : mets une consigne claire dans "pour_claude" et dis-lui que c'est noté pour le prochain passage, dans les 4 heures. N'affirme jamais que c'est déjà fait.
+- Ce que tu ne peux pas faire ici (ajouter ou retirer un bijou, photos à créer, mise en page, pubs, pages légales, réglages Shopify) : mets une consigne claire dans "pour_claude" et dis-lui que c'est noté pour le prochain passage, dans les 4 heures. N'affirme jamais que c'est déjà fait.
+- Commandes des clients : tu ne les vois pas. Dis-lui d'ouvrir le menu en haut à gauche, puis « Commandes » : elle y trouve ce que le client a payé, ce qu'il faut commander et ce qu'elle garde.
+- Stock : il vient du fournisseur et se met à jour tout seul. Ne propose jamais de l'inventer ; il se lit dans la fiche de chaque bijou.
 - Si rien à changer : "changements":[].
 
 Page affichée : ${p?.nom || 'Accueil'}

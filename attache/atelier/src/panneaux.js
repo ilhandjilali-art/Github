@@ -12,10 +12,20 @@
     if (cle.startsWith('k:')) return h('i', { class: 'goutte', style: 'background:' + v, role: 'img', 'aria-label': 'couleur ' + v });
     return AT.ditValeur(cle, v);
   };
+  /* stock du fournisseur, coloris par coloris */
+  const nombre = (n) => n.toLocaleString('fr-FR');
+  const stockDe = (id) => {
+    const l = E.stock(id);
+    if (!l.length) return null;
+    return h('div', { class: 'ch', style: 'margin-top:18px' }, h('span', {}, 'Ce qu’il reste chez le fournisseur'),
+      h('div', { class: 'stk' }, l.map(([n, q]) => h('p', { class: q !== null && q <= B.stockBas ? 'est-bas' : '' }, h('span', {}, n || 'En stock'), h('b', {}, q === null ? '?' : q > 0 ? nombre(q) : 'Épuisé')))),
+      h('small', {}, `${E.couts?.stock_le ? `Vérifié chez lui le ${new Date(E.couts.stock_le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }).replace(/^1 /, '1er ')}.` : 'Mis à jour tout seul.'} À ${B.stockBas} ou moins, la boutique affiche le nombre exact.`));
+  };
+  const finStock = (id) => { const l = E.stock(id).filter(([, q]) => q !== null), bas = l.filter(([, q]) => q <= B.stockBas); return !bas.length ? '' : bas.every(([, q]) => q < 1) && bas.length === l.length ? ' · épuisé' : ` · ${pluriel(bas.length, 'coloris')} presque fini${bas.length > 1 ? 's' : ''}`.replace('coloriss', 'coloris'); };
   const portee = { entete: 'Visible en haut de toutes les pages.', pied: 'Visible en bas de toutes les pages.', fiche: 'Le même texte sert sur toutes les pages de bijoux.', voisins: 'Le même texte sert sur toutes les pages de bijoux.', aide: 'Le même texte sert sur toutes les pages de bijoux.', faq2: 'Le même texte sert sur toutes les pages de bijoux.' };
 
   const P = (AT.panneaux = {
-    types, ligne,
+    types, ligne, bt, note, ADMIN,
     type() {
       Fiche.ouvre({ titre: 'Que veux-tu voir ?', grande: true, corps: types.map(([t, n, i]) => { const l = B.vues.filter((v) => v.type === t); return ligne({ icone: i, titre: n, sous: t === 'accueil' ? 'La première page de ta boutique' : t === 'produit' ? `${l.length} bijoux` : t === 'collection' ? `${l.length - 1} rayons et leur liste` : `${l.length} pages : contact, livraison, panier…`, actif: AT.page?.type === t, fin: t === 'accueil' ? (AT.page?.type === t ? 'check' : null) : 'droite', clic: () => (t === 'accueil' ? (Fiche.ferme(), AT.va('index')) : P.pages(t)) }); }) });
     },
@@ -102,7 +112,7 @@
         alerte.replaceChildren(ico('alerte'), h('span', {}, n === null ? 'Écris un prix comme 19,90.' : !ok && b.principal ? 'Sous 18,90 €, le duo passerait sous 32,90 € et sa livraison ne serait plus offerte, alors que tes textes le disent. Demande à Claude si tu veux changer toute l’offre.' : !ok ? 'Ce prix n’est pas possible.' : 'À ce prix tu ne gagnes presque rien, ou tu perds de l’argent.'));
         if (!ok) return;
         E.pose(K('prix'), n);
-        gain.textContent = reste === null ? '' : `Tu gardes environ ${euro(reste)} par vente, avant la pub.` + (b.principal ? ` Avec le duo à ${euro(n * 2 - b.remise)} : environ ${euro(E.gainDuo(n))}.` : '');
+        gain.textContent = reste === null ? '' : `Tu gardes environ ${euro(reste)} par vente, avant la pub${n < B.port.offert ? ' (les ' + euro(B.port.prix) + ' de livraison payés par le client sont comptés)' : ''}.` + (b.principal ? ` Avec le duo à ${euro(n * 2 - b.remise)} : environ ${euro(E.gainDuo(n))}.` : '');
       };
       const pas = (d) => { const n = Math.max(b.principal ? 1890 : 100, E.valeur(K('prix')) + d); px.value = (n / 100).toFixed(2).replace('.', ','); prix(n); };
       prix(v.prix);
@@ -110,13 +120,13 @@
       const champs = { titre: zone('titre', 'Nom', null, 1), prix: h('div', { class: 'ch' }, h('span', {}, 'Prix' + (b.unite ? ' (' + b.unite + ')' : '')), h('div', { class: 'prix' }, h('button', { type: 'button', 'aria-label': 'Un euro de moins', onclick: () => pas(-100) }, ico('moins')), h('span', {}, px), h('button', { type: 'button', 'aria-label': 'Un euro de plus', onclick: () => pas(100) }, ico('plus'))), gain), promesse: zone('promesse', 'Phrase sous le nom'), description: zone('description', 'Description', 'Saute une ligne pour un nouveau paragraphe.', 3), points: zone('points', 'Points forts', 'Un par ligne.', 3), matiere: zone('matiere', 'Matière et entretien', null, 3) };
       const ordre = ['prix', 'titre', 'promesse', 'description', 'points', 'matiere'];
       if (champ && champ !== 'galerie' && champs[champ]) { ordre.splice(ordre.indexOf(champ), 1); ordre.unshift(champ); }
-      Fiche.ouvre({ titre: v.titre, sous: 'Bijou', bouton: 'OK', retour, grande: !!retour, corps: [champ === 'galerie' && h('div', { class: 'bts' }, bt('photo', 'Changer ses photos avec Claude', () => AT.chat.prepare(`Pour « ${v.titre} », je voudrais changer les photos : `), { class: 'bt bt--l' })), ordre[0] === 'prix' ? [champs.prix, alerte] : champs[ordre[0]], ordre.slice(1).map((c) => (c === 'prix' ? [champs.prix, alerte] : champs[c])), vis,
+      Fiche.ouvre({ titre: v.titre, sous: 'Bijou', bouton: 'OK', retour, grande: !!retour, corps: [champ === 'galerie' && h('div', { class: 'bts' }, bt('photo', 'Changer ses photos avec Claude', () => AT.chat.prepare(`Pour « ${v.titre} », je voudrais changer les photos : `), { class: 'bt bt--l' })), ordre[0] === 'prix' ? [champs.prix, alerte] : champs[ordre[0]], ordre.slice(1).map((c) => (c === 'prix' ? [champs.prix, alerte] : champs[c])), vis, stockDe(id),
         h('div', { class: 'bts', style: 'margin-top:16px' }, retour && bt('oeil', 'Voir la page', () => { Fiche.ferme(); AT.va(b.vue); }), champ !== 'galerie' && bt('photo', 'Changer ses photos', () => AT.chat.prepare(`Pour « ${v.titre} », je voudrais changer les photos : `)), h('a', { class: 'bt', href: `${ADMIN}/products/${id}`, target: '_blank', rel: 'noopener' }, ico('dehors'), 'Dans Shopify'), lienF?.startsWith('https://') && h('a', { class: 'bt', href: lienF, target: '_blank', rel: 'noopener' }, ico('dehors'), 'Chez le fournisseur'))],
         ferme: () => E.note(Object.keys(debut).map((c) => ({ cle: K(c), avant: debut[c], apres: E.valeur(K(c)) }))) });
     },
     bijoux() {
-      Fiche.ouvre({ titre: 'Bijoux et prix', grande: true, retour: () => P.menu(), corps: [E.couts && note('« Tu gardes » : ce qu’il reste par vente une fois payés le fournisseur, la livraison, les frais de paiement et tes cotisations. C’est une estimation, avant la pub.'),
-        B.produits.map((b) => { const v = E.produit(b.id), g = E.gain(b.id, v.prix); return ligne({ img: `photos/${b.photo}.webp`, titre: v.titre, sous: euro(v.prix) + (b.unite ? ' ' + b.unite : '') + (v.visible ? '' : ' · caché') + (g === null ? '' : ` · tu gardes ≈ ${euro(g)}`), fin: 'droite', clic: () => P.produit(b.id, 'prix', () => P.bijoux()) }); }),
+      Fiche.ouvre({ titre: 'Bijoux et prix', grande: true, retour: () => P.menu(), corps: [E.couts && note('« Tu gardes » : ce qu’il reste par vente une fois payés le fournisseur, le port, la douane, la carte et tes cotisations. C’est une estimation, avant la pub.'),
+        B.produits.map((b) => { const v = E.produit(b.id), g = E.gain(b.id, v.prix); return ligne({ img: `photos/${b.photo}.webp`, titre: v.titre, sous: euro(v.prix) + (b.unite ? ' ' + b.unite : '') + (v.visible ? '' : ' · caché') + (g === null ? '' : ` · tu gardes ≈ ${euro(g)}`) + finStock(b.id), fin: 'droite', clic: () => P.produit(b.id, 'prix', () => P.bijoux()) }); }),
         h('div', { class: 'bts', style: 'margin-top:14px' }, bt('plus', 'Ajouter un bijou', () => P.demande('Ajoute ce bijou à la boutique : '), { class: 'bt bt--l' }))] });
     },
 
@@ -180,13 +190,14 @@
     menu() {
       const n = E.demandes.filter((x) => x.etat === 'à faire').length + E.enRoute().length;
       Fiche.ouvre({ titre: 'Ta boutique', sous: '« Attache », bijoux à deux prénoms', grande: true, corps: [
+        ligne({ icone: 'sac', titre: 'Commandes', sous: 'Ce qu’il faut commander, ce que tu gardes', points: E.infos?.aFaire, fin: 'droite', clic: () => P.commandes() }),
         ligne({ icone: 'produit', titre: 'Bijoux et prix', sous: `${B.produits.length} bijoux, ce que tu gagnes sur chacun`, fin: 'droite', clic: () => P.bijoux() }),
         ligne({ icone: 'palette', titre: 'Couleurs', sous: 'Six ensembles prêts, ou les tiennes', fin: 'droite', clic: () => P.couleurs() }),
         ligne({ icone: 'blocs', titre: 'Blocs de la page', sous: 'Cacher ou remettre une partie', fin: 'droite', clic: () => P.blocs() }),
         ligne({ icone: 'temps', titre: 'Historique', sous: 'Revenir sur un changement', fin: 'droite', clic: () => P.historique() }),
         ligne({ icone: 'boite', titre: 'Demandes à Claude', sous: 'Nouveau bijou, photos, pubs…', points: n, fin: 'droite', clic: () => P.demandes() }),
-        ligne({ icone: 'cadenas', titre: 'État de la boutique', sous: 'Ouverte ou fermée, commandes', fin: 'droite', clic: () => P.etat() }),
-        ligne({ icone: 'dehors', titre: 'Ouvrir mon Shopify', sous: 'Commandes, paiements, réglages', fin: 'dehors', href: ADMIN }),
+        ligne({ icone: 'cadenas', titre: 'État de la boutique', sous: 'Ouverte ou fermée, avant d’ouvrir', fin: 'droite', clic: () => P.etat() }),
+        ligne({ icone: 'dehors', titre: 'Ouvrir mon Shopify', sous: 'Paiements, réglages, suivi des colis', fin: 'dehors', href: ADMIN }),
         h('p', { class: 'vide' }, 'Tout s’enregistre tout seul. Seul ton compte peut modifier.')] });
     },
 
@@ -195,9 +206,9 @@
       const i = E.infos, d = i?.quand && quand(i.quand), v = bt('refaire', 'Vérifier maintenant', async () => { v.disabled = true; v.lastChild.textContent = 'Lecture de ton Shopify…'; try { await AT.shopify.actualise(); P.etat(); dis('C’est à jour.'); } catch (x) { dis(x.message); v.disabled = false; v.lastChild.textContent = 'Vérifier maintenant'; } });
       Fiche.ouvre({ titre: !i ? 'État de ta boutique' : i.fermee === false ? 'Ta boutique est ouverte' : 'Ta boutique est fermée au public', sous: d ? `Vérifié ${d.jour.toLowerCase()} à ${d.heure}` : '', grande, corps: [
         note(!i ? 'Touche « Vérifier maintenant » : l’interface lit ton Shopify et te dit où tu en es.' : i.fermee === false ? 'Tout le monde peut la voir et acheter.' : 'Elle est installée sur ton Shopify, protégée par un mot de passe. Personne ne peut acheter pour le moment.'),
-        i && ligne({ icone: 'sac', titre: pluriel(i.commandes, 'commande'), sous: 'Sur ton Shopify', href: ADMIN + '/orders', fin: 'dehors' }),
+        i && ligne({ icone: 'sac', titre: pluriel(i.commandes, 'commande'), sous: i.aFaire ? `${i.aFaire} à envoyer` : 'Ce qu’il faut commander, ce que tu gardes', points: i.aFaire, fin: 'droite', clic: () => P.commandes() }),
         ligne({ icone: 'crayon', titre: E.n() ? pluriel(E.n(), 'changement') + ' à publier' : 'Aucun changement en attente', sous: E.n() ? 'Visibles ici, pas encore sur Shopify' : 'L’aperçu et Shopify sont pareils', fin: E.n() ? 'droite' : null, clic: () => E.n() && P.publier() }),
-        i?.fermee !== false && h('div', {}, h('h3', { class: 'jour' }, 'Avant d’ouvrir'), h('ul', { class: 'liste' }, ['Ton numéro SIRET et tes mentions légales', 'Un abonnement Shopify (environ 36 € par mois)', 'Une commande d’essai pour voir le bracelet en vrai'].map((t) => h('li', {}, t)))),
+        i?.fermee !== false && h('div', {}, h('h3', { class: 'jour' }, 'Avant d’ouvrir'), h('ul', { class: 'liste' }, ['Ton numéro SIRET, puis tes mentions légales', 'Shopify Payments vérifié : ton identité et ton compte en banque', `Le forfait Basic (36 € par mois) dans Paramètres, Forfait${i?.forfait && !/basic/i.test(i.forfait) ? ` : Shopify affiche « ${i.forfait} », plus cher` : ''}`, 'Une commande d’essai, à payer avec ton premier bénéfice'].map((t) => h('li', {}, t)))),
         h('div', { class: 'bts', style: 'margin-top:16px' }, v)] });
     },
 

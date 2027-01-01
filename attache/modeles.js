@@ -4,7 +4,7 @@ const CONTACT='shopify://pages/contact';
 return {
 noms:{'sections/entete.json':'En-tête','sections/pied.json':'Pied de page'},
 mise:{'templates/password.json':'password'},
-reglages:{marque:'Attache',logo:img('logo'),favicon:img('favicon'),couleur_fond:'#f9f6ef',couleur_beige:'#ede4d5',couleur_vert:'#163925',couleur_bouton:'#18211a',couleur_nuit:'#18211a',couleur_accent:'#7a5a1e',police_titre:'playfair_display_n5',police_texte:'jost_n4'},
+reglages:{marque:'Attache',logo:img('logo'),favicon:img('favicon'),couleur_fond:'#f9f6ef',couleur_beige:'#ede4d5',couleur_vert:'#163925',couleur_bouton:'#18211a',couleur_nuit:'#18211a',couleur_accent:'#7a5a1e',police_titre:'playfair_display_n5',police_texte:'jost_n4',attente_min:4,attente_max:7,stock_montre:true,stock_bas:20},
 modeles:{
 'sections/entete.json':[['entete','att-entete',{a1_lien:'',a2_lien:'',a3_lien:B,logo:img('logo'),menu:'main-menu',carte_photo:img('carte'),carte_lien:B}]],
 'sections/pied.json':[['pied','att-pied',{logo:img('logo-fonce'),c1_menu:'attache-boutique',c2_menu:'attache-aide',c3_menu:'attache-marque'}]],

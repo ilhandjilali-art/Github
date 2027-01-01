@@ -13,5 +13,13 @@
     {"type":"color","id":"couleur_accent","label":"Mots en italique","default":"#7a5a1e"}]},
   {"name":"Polices","settings":[
     {"type":"font_picker","id":"police_titre","label":"Titres","default":"playfair_display_n5"},
-    {"type":"font_picker","id":"police_texte","label":"Textes","default":"jost_n4"}]}
+    {"type":"font_picker","id":"police_texte","label":"Textes","default":"jost_n4"}]},
+  {"name":"Délais","settings":[
+    {"type":"paragraph","content":"Jours entre la commande du client et la commande au fournisseur. Ils s’ajoutent au délai de chaque bijou."},
+    {"type":"range","id":"attente_min","label":"Attente la plus courte","min":0,"max":15,"step":1,"unit":"j","default":4},
+    {"type":"range","id":"attente_max","label":"Attente la plus longue","min":0,"max":15,"step":1,"unit":"j","default":7}]},
+  {"name":"Stock","settings":[
+    {"type":"paragraph","content":"Le nombre vient du stock de chaque coloris dans Shopify. À zéro, le coloris s’affiche épuisé et ne peut plus être commandé."},
+    {"type":"checkbox","id":"stock_montre","label":"Montrer la disponibilité","default":true},
+    {"type":"range","id":"stock_bas","label":"Écrire le nombre exact à partir de","min":5,"max":100,"step":5,"unit":"pcs","default":20}]}
 ]
