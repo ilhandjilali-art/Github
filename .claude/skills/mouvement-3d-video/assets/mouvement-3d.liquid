@@ -1,0 +1,66 @@
+{%- liquid
+  assign produit = section.settings.produit
+  assign photo = section.settings.image | default: produit.featured_image
+  assign modele_url = ''
+  for media in produit.media
+    if media.media_type == 'model'
+      assign glb = media.sources | where: 'format', 'glb' | first
+      assign modele_url = glb.url
+      break
+    endif
+  endfor
+-%}
+<mouvement-3d class="mvt3d" style="--mvt3d-h: {{ section.settings.hauteur }}px; background: {{ section.settings.fond }}">
+  {%- if photo -%}
+    {{ photo | image_url: width: 1200 | image_tag: class: 'mvt3d__secours', loading: 'lazy', sizes: '100vw', alt: photo.alt }}
+  {%- endif -%}
+  {%- comment -%} "etapes" vient de l'analyse de la video de reference. {%- endcomment -%}
+  <script type="application/json" data-mouvement>
+  {
+    "modele": {{ modele_url | json }},
+    "image": {% if photo %}{{ photo | image_url: width: 1600 | json }}{% else %}null{% endif %},
+    "forme": {{ section.settings.forme | json }},
+    "declencheur": {{ section.settings.declencheur | json }},
+    "angleVue": 35,
+    "etapes": [
+      { "t": 0, "rot": [0, 0, 0], "ech": 1, "cam": [0, 0, 5] },
+      { "t": 4, "rot": [0, 360, 0], "courbe": "lineaire" }
+    ]
+  }
+  </script>
+</mouvement-3d>
+<script src="{{ 'mouvement-3d.js' | asset_url }}" type="module"></script>
+
+{% stylesheet %}
+  .mvt3d { display: block; position: relative; height: var(--mvt3d-h); overflow: hidden; }
+  .mvt3d canvas, .mvt3d__secours { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mvt3d__secours { object-fit: contain; }
+  .mvt3d.est-pret .mvt3d__secours { opacity: 0; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Mouvement 3D",
+  "tag": "section",
+  "settings": [
+    { "type": "product", "id": "produit", "label": "Produit", "info": "Son modèle 3D est utilisé s'il en a un, sinon sa photo." },
+    { "type": "image_picker", "id": "image", "label": "Image (remplace la photo du produit)" },
+    { "type": "select", "id": "forme", "label": "Forme si pas de modèle 3D", "default": "plaque",
+      "options": [
+        { "value": "plaque", "label": "Photo plate" },
+        { "value": "boite", "label": "Boîte" },
+        { "value": "cylindre", "label": "Cylindre (image autour)" }
+      ] },
+    { "type": "select", "id": "declencheur", "label": "Déclenchement", "default": "boucle",
+      "options": [
+        { "value": "boucle", "label": "En boucle" },
+        { "value": "une-fois", "label": "Une fois à l'écran" },
+        { "value": "defilement", "label": "Au défilement" },
+        { "value": "survol", "label": "Au survol" }
+      ] },
+    { "type": "color", "id": "fond", "label": "Fond", "default": "#f4f1ec" },
+    { "type": "range", "id": "hauteur", "label": "Hauteur", "min": 300, "max": 900, "step": 20, "unit": "px", "default": 560 }
+  ],
+  "presets": [{ "name": "Mouvement 3D" }]
+}
+{% endschema %}
