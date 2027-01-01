@@ -1,0 +1,3 @@
+const {ouvre}=require('./outil');(async()=>{const o=await ouvre({ech:2});const f=o.f();
+console.log(await f.evaluate(()=>{const b=document.querySelector('header button, header summary, header a');const r=[];for(const x of document.querySelectorAll('header *')){const c=getComputedStyle(x).backgroundColor;if(c!=='rgba(0, 0, 0, 0)')r.push(x.tagName+'.'+x.className+' '+c+' '+JSON.stringify(x.getBoundingClientRect()))}return r.slice(0,8).join('\n')+'\nactif '+document.activeElement.outerHTML.slice(0,200)}));
+await o.g.screenshot({path:__dirname+'/c1.png',clip:{x:0,y:200,width:390,height:160}});await o.fin()})();

@@ -1,0 +1,7 @@
+// Chaque texte rendu par l'interface doit être identique à celui du thème
+const {ouvre}=require('./outil');(async()=>{const o=await ouvre();const {g}=o;const ids=await g.evaluate(()=>BOUTIQUE.vues.map(v=>v.id));let mal=0,n=0;
+const part=+process.argv[2],sur=+process.argv[3];
+for(const id of ids.filter((_,i)=>i%sur===part)){await g.evaluate(id=>AT.va(id,{force:true}),id);await g.waitForFunction(id=>AT.page.id===id&&!document.querySelector('#cadre').classList.contains('charge'),id);await o.p(60);
+const r=await o.f().evaluate(async()=>{const t=await (await fetch(location.href)).text();const d=new DOMParser().parseFromString(t,'text/html');const net=s=>s.replace(/<br ?\/?>\s*/g,'<br>').replace(/&nbsp;/g,'\u00a0').replace(/\s+/g,' ').trim();const a=[...d.querySelectorAll('[data-e]:not(img),[data-p],[data-duo],[data-titre],[data-prix]')],b=[...document.querySelectorAll('[data-e]:not(img),[data-p],[data-duo],[data-titre],[data-prix]')];const bad=[];if(a.length!==b.length)bad.push('nombre '+a.length+' '+b.length);a.forEach((x,i)=>{if(b[i]&&net(x.innerHTML)!==net(b[i].innerHTML))bad.push((x.dataset.e||x.dataset.p||x.dataset.duo||'titre/prix')+'\n   A '+net(x.innerHTML).slice(0,160)+'\n   B '+net(b[i].innerHTML).slice(0,160))});return{n:a.length,bad,attend:document.documentElement.className,large:document.documentElement.scrollWidth}});
+n+=r.n;mal+=r.bad.length;if(r.bad.length||r.large>390)console.log(id,r.large,r.bad.slice(0,4).join('\n'))}
+console.log('partie',part,n,'textes,',mal,'differents');await o.fin()})();

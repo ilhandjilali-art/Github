@@ -1,0 +1,15 @@
+/* Repères du mode modification, posés par-dessus la boutique */
+html.attend body{visibility:hidden}
+.est-masque{display:none!important}
+html.modif .est-masque{display:block!important;opacity:.28;filter:grayscale(1)}
+html.modif article.est-masque{display:flex!important}
+html.fiche body{padding-bottom:62vh}
+html.modif{cursor:pointer;-webkit-tap-highlight-color:transparent}
+html.modif [data-e]:not(img),html.modif [data-p],html.modif [data-titre],html.modif p[data-prix]{outline:1.5px dashed rgba(206,148,24,.85);outline-offset:3px;border-radius:3px}
+html.modif img[data-e],html.modif .at-gal,html.modif .at-bj__i{outline:2px dashed rgba(240,190,70,.95);outline-offset:-7px}
+html.modif .at-hero__p::before,html.modif .at-hero__p::after{pointer-events:none}
+html.modif .est-choisi{outline:2.5px solid #e0a92e!important;background-color:rgba(224,169,46,.16);transition:background-color .2s}
+html.modif .at-h.est-cache{transform:none}
+@media (hover:hover){html.modif [data-e]:hover,html.modif [data-p]:hover,html.modif [data-titre]:hover{outline-style:solid}}
+/* laisse la place aux boutons de l'interface posés en bas */
+#tiroir .at-pa__b,dialog .at-pa__b{padding-bottom:84px}

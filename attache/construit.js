@@ -1,5 +1,5 @@
 // Construit le thème : sections + schémas, modèles de page, et la liste des textes modifiables
-const fs=require('fs'),p=require('path');const S=p.join(__dirname,'src-theme'),T=p.join(__dirname,'theme');
+const fs=require('fs'),p=require('path');const S=p.join(__dirname,'theme-source'),T=p.join(__dirname,'theme');
 const F=JSON.parse(fs.readFileSync(p.join(__dirname,'photos.json')));           // nom court -> fichier Shopify
 const img=n=>{if(!F[n])throw new Error('photo inconnue '+n);return 'shopify://shop_images/'+F[n]};
 fs.rmSync(T,{recursive:true,force:true});

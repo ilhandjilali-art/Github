@@ -7,3 +7,4 @@ Sources de la boutique de bijoux Attache.
 - `rendu.js` et `apercu.js` : aperçu du thème sans Shopify.
 - `photos/` : photos des bijoux et fonds pour l'aperçu de gravure.
 - `DESIGN.md` : guide de style.
+- `atelier/` : interface privée pour voir et modifier la boutique.

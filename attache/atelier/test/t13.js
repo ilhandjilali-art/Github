@@ -1,0 +1,6 @@
+// Prix du bracelet principal + sans window.claude
+const {ouvre}=require('./outil');(async()=>{const o=await ouvre();const {g}=o;await g.click('#b-modif');await o.f().locator('[data-p="prix"]:visible,[data-duo="prix"]:visible').first().click();await o.p(500);
+await g.click('[aria-label="Un euro de moins"]');await o.p(200);await g.fill('#ch-prix','17,90');await o.p(300);await o.s('k1');await g.fill('#ch-prix','21,90');await o.p(700);await o.s('k2');
+console.log(await o.f().evaluate(()=>[...document.querySelectorAll('[data-duo]')].map(x=>x.dataset.duo+' '+x.textContent).join(', ')),await g.evaluate(()=>JSON.stringify(AT.etat.delta)));
+const t=await o.f().evaluate(()=>[...document.querySelectorAll('[data-e]')].filter(x=>/43|38,90|4,90/.test(x.textContent)).map(x=>x.dataset.e+': '+x.textContent.trim().slice(0,110)).join('\n'));console.log(t);await o.fin();
+const q=await ouvre({url:'/index.html'});await q.s('k3');await q.g.click('#b-modif');await q.f().locator('[data-e="hero_titre"]').click();await q.p(300);await q.g.fill('#ch-texte','Essai local');await q.p(900);await q.s('k4');await q.g.click('#fiche-x');await q.g.reload();await q.p(1000);console.log('local',await q.g.evaluate(()=>JSON.stringify(AT.etat.delta)));await q.fin()})();
