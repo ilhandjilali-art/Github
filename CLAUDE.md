@@ -1,7 +1,7 @@
 # Consignes de travail
 
 ## Communication
-- Répondre en français simple, sans jargon. Commencer par le résultat, puis ce que l'utilisateur doit faire.
+- Répondre en français simple, sans jargon, en tutoyant. Commencer par le résultat, puis ce que l'utilisateur doit faire.
 - Agir plutôt que demander. Ne poser une question que si la réponse change vraiment le travail,
   ou avant de dépenser de l'argent, publier, envoyer un message ou supprimer quelque chose.
 - Avant de dire « impossible » : essayer, puis chercher une autre voie autorisée. S'il reste un blocage,
@@ -33,7 +33,7 @@
 | Bug | `superpowers:systematic-debugging` |
 
 ## Plugins coupés
-Pour démarrer deux fois plus léger, `.claude/settings.json` coupe dans ce dépôt 125 plugins du compte
+Pour démarrer plus léger, `.claude/settings.json` coupe dans ce dépôt 125 plugins du compte
 (métiers sans rapport, ou serveur bloqué par le réseau d'ici) et masque les skills `omni-*`, `cli-*` et
 `config-codex-cli`, réservés à OmniRoute, qui n'est pas installé.
 Pour rallumer un plugin : enlever sa ligne `"nom@synced": false`, puis ouvrir une nouvelle conversation.
