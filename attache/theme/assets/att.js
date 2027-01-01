@@ -163,7 +163,7 @@
     };
     const texte = (t) => {
       const c = champs[+t.dataset.texte], i = c && un('input', c);
-      const v = i?.value.trim(), m = (v || i?.placeholder.replace('Par exemple ', '') || '').toUpperCase();
+      const v = i?.value.trim(), m = (v || i?.placeholder.replace('ex. ', '') || '').toUpperCase();
       t.textContent = m;
       t.classList.toggle('est-ex', !v);
       t.style.fontSize = t.dataset.corps + 'px';

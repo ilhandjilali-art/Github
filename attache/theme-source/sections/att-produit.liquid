@@ -144,7 +144,7 @@
               {%- for q in f.perso -%}
                 {%- assign qid = uid | append: '-q' | append: forloop.index -%}
                 <div class="at-g__c{% if q.t == 'photo' %} at-g__c--photo{% endif %}" data-champ="{{ forloop.index0 }}" data-type="{{ q.t }}">
-                  <label for="{{ qid }}">{{ q.n | escape }}{% if q.opt %} <small>(facultatif)</small>{% endif %}</label>
+                  <label for="{{ qid }}"{% if q.n == f.perso_titre %} class="sr"{% endif %}>{{ q.n | escape }}{% if q.opt %} <small>(facultatif)</small>{% endif %}</label>
                   {%- case q.t -%}
                     {%- when 'photo' -%}
                       <span class="at-g__ph"><input id="{{ qid }}" type="file" name="properties[{{ q.n | escape }}]" accept="image/jpeg,image/png,image/webp,image/heic"{% unless q.opt %} required{% endunless %} aria-describedby="{{ qid }}-e"><span data-vue>{% render 'att-icone', i: 'photo' %}<b>Choisir ma photo</b></span></span>
@@ -153,7 +153,7 @@
                     {%- when 'choix' -%}
                       <select id="{{ qid }}" name="properties[{{ q.n | escape }}]" required aria-describedby="{{ qid }}-e">{%- for a in q.choix -%}<option>{{ a | escape }}</option>{%- endfor -%}</select>
                     {%- else -%}
-                      <input id="{{ qid }}" type="text" name="properties[{{ q.n | escape }}]" maxlength="{{ q.max | default: 12 }}" placeholder="Par exemple {{ q.ex | escape }}" autocomplete="off" autocapitalize="{% if q.maj %}characters{% else %}words{% endif %}" spellcheck="false"{% if q.maj %} data-maj{% endif %}{% unless q.opt %} required{% endunless %} aria-describedby="{{ qid }}-e">
+                      <input id="{{ qid }}" type="text" name="properties[{{ q.n | escape }}]" maxlength="{{ q.max | default: 12 }}" placeholder="ex. {{ q.ex | escape }}" autocomplete="off" autocapitalize="{% if q.maj %}characters{% else %}words{% endif %}" spellcheck="false"{% if q.maj %} data-maj{% endif %}{% unless q.opt %} required{% endunless %} aria-describedby="{{ qid }}-e">
                       <small class="at-g__k" aria-hidden="true"><span data-compte>0</span> / {{ q.max | default: 12 }}</small>
                   {%- endcase -%}
                   <p class="at-g__e" id="{{ qid }}-e" data-err hidden></p>
@@ -195,7 +195,7 @@ produit | product | Produit (vide sur la page produit)
 question | text | Question du choix | Une pièce ou le duo ?
 port | text | Livraison offerte | Livraison offerte dès 32,90 €
 un_texte | text | Texte « 1 bracelet » | Un bracelet gravé de deux prénoms, à offrir seul.
-deux_texte | textarea | Texte « 2 bracelets » | Le Duo Attache : un bracelet pour lui, un pour elle, assortis.
+deux_texte | textarea | Texte « 2 bracelets » | Le Duo Attache : un bracelet chacun, assortis, avec vos deux prénoms.
 acc_livraison | textarea | Livraison | Livraison suivie en France, offerte dès 32,90 € de panier, sinon 4,90 €.
 acc_grave | textarea | Retours, bijou gravé | Ce bijou est fait à ton nom : il ne peut pas être repris, sauf défaut ou erreur de gravure de notre part. Dans ce cas, envoie une photo et on le remplace ou on te rembourse.
 acc_retour | textarea | Retours, bijou non gravé | Tu as 14 jours après la réception pour changer d’avis. Renvoie le bijou non porté et on te rembourse. En cas de défaut, envoie une photo : on le remplace ou on te rembourse.

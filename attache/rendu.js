@@ -1,5 +1,5 @@
 // Rend le vrai thème en local (tests + pages de l'interface)
-const fs=require('fs'),p=require('path');const {Liquid}=require('liquidjs');
+const fs=require('fs'),p=require('path');const {Liquid}=require('/tmp/claude-0/s/823664948636/scratchpad/v4/t/node_modules/liquidjs');
 const T=p.join(__dirname,'theme'),D=require('./donnees.js'),PH=D.P;
 const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
