@@ -36,6 +36,8 @@ Lire **toutes** les planches avec Read, puis remplir cette fiche :
 Conversions (caméra à la distance `D` = `cam[2]`, angle 35°) : hauteur visible `H = 0.63 × D` ; `pos.x = (cx − 0.5) × H × largeur/hauteur` ; `pos.y = (0.5 − cy) × H`. À `ech: 1`, la plus grande dimension de l'objet vaut 2.
 Perspective marquée (bords très fuyants) = `D` petit, 3 à 4 ; presque plate = `D` 7 et plus.
 
+Si la vidéo explique comment faire (tuto), écouter aussi le son : `python3 $SK/scripts/transcrire.py video.mp4 fr`.
+
 ## 2. Recréer
 
 `conf.json` :
