@@ -2,7 +2,9 @@
   "sections": {
     "rayons": {
       "type": "att-rayons",
-      "settings": {}
+      "settings": {
+        "menu": "attache-rayons"
+      }
     }
   },
   "order": [

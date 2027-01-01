@@ -37,7 +37,7 @@ modeles:{
  ['faq','att-faq',{}],
  ['voisins','att-grille',{titre:'À offrir *avec*',texte:'Des bijoux du même esprit, à porter à deux ou à garder pour soi.',collection:'cadeaux',nombre:4,sauf:'',fond:'beige'}]],
 'templates/collection.json':[['rayon','att-rayon',{menu:'attache-rayons'}]],
-'templates/list-collections.json':[['rayons','att-rayons',{}]],
+'templates/list-collections.json':[['rayons','att-rayons',{menu:'attache-rayons'}]],
 'templates/page.json':[['texte','att-page',{}]],
 'templates/page.contact.json':[['contact','att-contact',{}]],
 'templates/cart.json':[['panier','att-panier',{}]],
