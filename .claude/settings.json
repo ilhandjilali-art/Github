@@ -9,5 +9,9 @@
   },
   "enabledPlugins": {
     "ecc@ecc": true
+  },
+  "env": {
+    "HF_HUB_DISABLE_XET": "1",
+    "OPT_OUT_INSTRUMENTATION": "true"
   }
 }
