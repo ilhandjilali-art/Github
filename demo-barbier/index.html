@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Démo site barbier</title>
+<meta name="claude:search" content="Site vitrine de démonstration pour un salon de barbier, en français. On tape le nom d'un salon et il s'affiche sur l'enseigne dessinée. La page montre les prestations, les horaires et un formulaire de rendez-vous fictif. Style devanture bleue, rouge et blanche.">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:#fff;color:#14233f;font:400 17px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:400 clamp(32px,5vw,50px)/1.08 "Alfa Slab One",Georgia,serif;margin:0 0 16px;overflow-wrap:anywhere}
+p{margin:0 0 20px;max-width:60ch}a{color:inherit}
+.b{padding:clamp(40px,6vw,76px) max(20px,calc((100vw - 1160px)/2))}
+.demo{background:#14233f;color:#fff;padding-block:12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px}
+.demo input{flex:1 1 200px;max-width:340px}
+nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding-block:12px}
+nav b{font:400 20px "Alfa Slab One",serif;margin-right:auto;overflow-wrap:anywhere}nav a{text-decoration:none;padding:10px 0;font-weight:500}
+.hero{background:#bfe0ee;padding-block:clamp(28px,4vw,52px) 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px;align-items:end}
+.hero>div{align-self:center;padding-bottom:36px}.hero svg{width:100%;display:block}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 24px;border:0;border-radius:4px;background:#c9202e;color:#fff;font:600 17px Outfit,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover,button:hover{background:#a51522}:focus-visible{outline:3px solid #f2b632;outline-offset:2px}
+ul{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #c9d2e0}
+li span{display:block;color:#4b5a76;font-size:15px}li strong{font:400 24px "Alfa Slab One",serif;white-space:nowrap}
+.rdv{background:#c9202e;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+form{background:#fff;color:#14233f;padding:clamp(20px,3vw,32px);border-radius:6px;display:grid;gap:14px}
+label{display:grid;gap:5px;font-weight:500}input,select{width:100%;min-height:48px;border:1.5px solid #75829a;border-radius:4px;padding:8px 12px;font:16px Outfit,sans-serif;background:#fff;color:#14233f}
+#ok{margin:0;font-weight:500}#ok:empty{display:none}
+.info{background:#14233f;color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:48px}.info li{border-color:#3a4b6c}.info ul{grid-template-columns:1fr;margin:0}
+footer{background:#14233f;color:#c8d2e4;font-size:15px;padding-block:0 32px}
+@media(max-width:760px){.hero,.rdv,.info,ul{grid-template-columns:minmax(0,1fr)}.hero>div{padding-bottom:0}nav{gap:0 22px}nav b{flex:1 0 100%}nav a{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){#st{animation:s 3s linear infinite}@keyframes s{to{transform:translateY(60px)}}}
+</style></head><body>
+<div class="b demo"><label for="nom">Nom du salon</label><input id="nom" maxlength="26" value="Le Fauteuil Rouge"><span>Site de démonstration. Salon, prix et horaires fictifs.</span></div>
+<nav class="b" style="padding-block:10px"><b data-n></b><a href="#tarifs">Tarifs</a><a href="#rdv">Rendez-vous</a><a href="#infos">Infos</a></nav>
+<header class="b hero" style="padding-bottom:0"><div><h1>Une coupe nette, une barbe bien taillée</h1><p>Coupe homme, dégradé et barbe, avec ou sans rendez-vous, du mardi au samedi.</p><a class="btn" href="#rdv">Prendre rendez-vous</a></div>
+<svg viewBox="0 0 640 470" role="img" aria-label="Devanture du salon avec son enseigne, un fauteuil rouge et un poteau de barbier">
+<defs><clipPath id="p"><rect x="574" y="196" width="30" height="130"/></clipPath><linearGradient id="g" x2="1" y2="1"><stop stop-color="#fbe7b4"/><stop offset="1" stop-color="#f4cf86"/></linearGradient></defs>
+<path fill="#9fcbdd" d="M0 180h90v-60h120v40h260V90h170v380H0z"/><rect y="446" width="640" height="24" fill="#8c97a8"/>
+<rect x="40" y="70" width="520" height="376" fill="#1d3f7a"/><rect x="520" y="70" width="40" height="376" fill="#16315f"/><rect x="28" y="56" width="544" height="18" fill="#16315f"/>
+<rect x="60" y="88" width="480" height="66" fill="#fff"/><text id="sign" x="300" y="133" text-anchor="middle" font-family="Alfa Slab One,serif" font-size="34" fill="#14233f"></text>
+<g id="aw"></g><path d="M50 166h500v10H50z" fill="#14233f"/>
+<rect x="64" y="214" width="310" height="190" fill="url(#g)"/><path d="M64 384h310v20H64z" fill="#b98a4a"/>
+<rect x="92" y="230" width="86" height="104" rx="43" fill="#d9eef5" stroke="#8a5a2b" stroke-width="7"/><path d="M84 346h104v8H84z" fill="#8a5a2b"/><path d="M98 322h10v24H98zM114 330h14v16h-14zM150 316h12v30h-12z" fill="#1d3f7a"/>
+<path d="M262 250q36-10 42 6l8 74h-52z" fill="#c9202e"/><path d="M288 246q14 0 16 10l8 74h-14z" fill="#94121e"/><rect x="266" y="230" width="34" height="18" rx="8" fill="#c9202e"/><rect x="228" y="326" width="86" height="18" rx="8" fill="#c9202e"/><path d="M228 335h86v1q0 8-8 8h-70q-8 0-8-8z" fill="#94121e"/><path d="M234 300h40v8h-40zM238 308h7v18h-7zM264 344h14v34h-14zM242 378h58v8h-58zM230 344l-18 28h-16v6h22l20-34z" fill="#5d6a7e"/>
+<path d="M64 214h60L64 340zM190 214h34l-90 190h-34z" fill="#fff" opacity=".22" clip-path="inset(0)"/><rect x="64" y="214" width="310" height="190" fill="none" stroke="#fff" stroke-width="7"/>
+<rect x="404" y="214" width="106" height="232" fill="#c9202e"/><rect x="420" y="230" width="74" height="130" fill="url(#g)"/><path d="M420 230h40l-40 84z" fill="#fff" opacity=".35"/><rect x="430" y="268" width="54" height="26" fill="#fff"/><text x="457" y="286" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="600" font-size="14" fill="#14233f">Ouvert</text><rect x="416" y="376" width="6" height="28" fill="#f2b632"/>
+<g clip-path="url(#p)"><rect x="574" y="196" width="30" height="130" fill="#fff"/><g id="st"></g><path d="M594 196h10v130h-10z" fill="#14233f" opacity=".16"/></g><path d="M568 184h42v14h-42zM568 324h42v14h-42z" fill="#5d6a7e"/><circle cx="589" cy="176" r="13" fill="#f2b632"/><path d="M556 250h18v8h-18z" fill="#5d6a7e"/>
+</svg></header>
+<section class="b" id="tarifs"><h2>Tarifs</h2><ul id="t"></ul></section>
+<section class="b rdv" id="rdv"><div><h2>Réservez votre fauteuil</h2><p>Choisissez votre prestation et votre créneau. Le salon reçoit la demande et vous confirme le rendez-vous.</p></div>
+<form id="f"><label>Prestation<select id="presta"></select></label><label>Jour<select id="jour"><option>Mardi<option>Mercredi<option>Jeudi<option>Vendredi<option>Samedi</select></label><label>Heure<select id="heure"></select></label><label>Votre prénom<input id="prenom" required autocomplete="given-name"></label><button>Demander ce créneau</button><p id="ok" role="status"></p></form></section>
+<section class="b info" id="infos"><div><h2>Horaires</h2><ul><li>Mardi à vendredi<b>10 h à 19 h 30</b></li><li>Samedi<b>9 h à 19 h</b></li><li>Dimanche et lundi<b>Fermé</b></li></ul></div><div><h2>Nous trouver</h2><p>12 rue de l'Exemple<br>94800 Villejuif</p><p>Téléphone : 01 99 00 12 34</p></div></section>
+<footer class="b" style="padding-top:0"><span data-n></span>, site de démonstration</footer>
+<script>{
+const $=i=>document.getElementById(i),T=[['Coupe homme','Tondeuse et ciseaux, coiffage',18],['Dégradé','À blanc ou progressif',22],['Barbe','Taille, contours au rasoir',12],['Coupe et barbe','La formule complète',30],['Coupe enfant','Jusqu\'à 12 ans',14],['Rasage traditionnel','Serviette chaude et coupe-chou',20]];
+$('t').innerHTML=T.map(([a,b,c])=>`<li><div>${a}<span>${b}</span></div><strong>${c} €</strong></li>`).join('');
+$('presta').innerHTML=T.map(([a,,c])=>`<option>${a}, ${c} €`).join('');
+$('heure').innerHTML=[10,11,12,14,15,16,17,18].map(h=>`<option>${h} h`).join('');
+$('aw').innerHTML=Array.from({length:10},(_,i)=>`<path d="M${50+i*50} 166h50v34a25 14 0 0 1-50 0z" fill="${i%2?'#fff':'#c9202e'}"/>`).join('');
+$('st').innerHTML=Array.from({length:8},(_,i)=>{const y=120+i*30;return `<path d="M574 ${y+22}l30-22v13l-30 22z" fill="${i%2?'#1d3f7a':'#c9202e'}"/>`}).join('');
+const draw=()=>{const n=$('nom').value.trim()||'Votre salon';document.querySelectorAll('[data-n]').forEach(e=>e.textContent=n);$('sign').textContent=n;$('sign').setAttribute('font-size',Math.min(36,620/n.length));try{localStorage.setItem('salon',$('nom').value)}catch{}};
+try{$('nom').value=localStorage.getItem('salon')||$('nom').value}catch{}
+$('nom').addEventListener('input',draw);draw();
+$('f').addEventListener('submit',e=>{e.preventDefault();$('ok').textContent=`${$('prenom').value}, votre demande : ${$('jour').value} à ${$('heure').value}. Ceci est une démo, rien n'a été envoyé.`});
+}</script><script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),I=['nom','presta','jour','heure','prenom'];document.addEventListener('input',()=>h?.snapshot(()=>({v:I.map(i=>$(i).value)})));h?.ready(d=>d?.v?.forEach((v,k)=>{const e=$(I[k]);if(v&&e.value!==v){e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}}))</script></body></html>
