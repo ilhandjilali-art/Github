@@ -1,0 +1,165 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+  assign cache = false
+  if c.cacher contains k
+    assign cache = true
+  endif
+-%}
+{%- unless cache -%}
+<section class="at-ca" data-s="{{ k }}">
+  {%- render 'att-vague', f: 'var(--vert)', cl: 'at-ca__v' -%}
+  <p class="at-ca__mot" aria-hidden="true">ATTACHE</p>
+  <div class="at-ca__c">
+    <h2 class="at-t2" data-e="{{ k }}_titre">{% render 'att-t', c: c, k: k, s: st, n: 'titre' %}</h2>
+    <div class="at-ca__p" data-piste tabindex="0" role="group" aria-label="Photos du bracelet porté">
+      {%- for i in (1..5) -%}
+        {%- liquid
+          assign np = 'p' | append: i | append: '_photo'
+          assign nt = 'p' | append: i | append: '_texte'
+          assign nx = 'p' | append: i | append: '_lieu'
+        -%}
+        {%- if st[np] != blank -%}
+        <figure>
+          {%- render 'att-img', c: c, k: k, s: st, n: np, alt: st[nt], t: '(min-width:900px) 340px, 285px', l: 800 -%}
+          <figcaption><span data-e="{{ k }}_{{ nt }}">{% render 'att-t', c: c, k: k, s: st, n: nt %}</span><small data-e="{{ k }}_{{ nx }}">{% render 'att-t', c: c, k: k, s: st, n: nx %}</small></figcaption>
+        </figure>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <i class="at-ca__j" aria-hidden="true"><em data-jauge></em></i>
+    <hr>
+    <p class="at-ca__f" data-e="{{ k }}_fin">{% render 'att-t', c: c, k: k, s: st, n: 'fin' %}</p>
+    <a class="at-b" href="{{ st.lien }}{{ st.suite }}"><span data-e="{{ k }}_bouton">{% render 'att-t', c: c, k: k, s: st, n: 'bouton' %}</span>{% render 'att-icone', i: 'fleche' %}</a>
+  </div>
+</section>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Photos au quotidien",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Pensé pour les couples, porté tous les jours"
+    },
+    {
+      "type": "image_picker",
+      "id": "p1_photo",
+      "label": "Photo 1"
+    },
+    {
+      "type": "text",
+      "id": "p1_texte",
+      "label": "Photo 1, texte",
+      "default": "Deux poignets côte à côte, deux bracelets assortis"
+    },
+    {
+      "type": "text",
+      "id": "p1_lieu",
+      "label": "Photo 1, lieu",
+      "default": "Au café, à deux"
+    },
+    {
+      "type": "image_picker",
+      "id": "p2_photo",
+      "label": "Photo 2"
+    },
+    {
+      "type": "text",
+      "id": "p2_texte",
+      "label": "Photo 2, texte",
+      "default": "Corde grise et maillons dorés, du matin au soir"
+    },
+    {
+      "type": "text",
+      "id": "p2_lieu",
+      "label": "Photo 2, lieu",
+      "default": "Porté tous les jours"
+    },
+    {
+      "type": "image_picker",
+      "id": "p3_photo",
+      "label": "Photo 3"
+    },
+    {
+      "type": "text",
+      "id": "p3_texte",
+      "label": "Photo 3, texte",
+      "default": "Assez fin pour se faire oublier au clavier"
+    },
+    {
+      "type": "text",
+      "id": "p3_lieu",
+      "label": "Photo 3, lieu",
+      "default": "Une journée de travail"
+    },
+    {
+      "type": "image_picker",
+      "id": "p4_photo",
+      "label": "Photo 4"
+    },
+    {
+      "type": "text",
+      "id": "p4_texte",
+      "label": "Photo 4, texte",
+      "default": "Un petit lien visible quand vos mains se croisent"
+    },
+    {
+      "type": "text",
+      "id": "p4_lieu",
+      "label": "Photo 4, lieu",
+      "default": "À la table du matin"
+    },
+    {
+      "type": "image_picker",
+      "id": "p5_photo",
+      "label": "Photo 5"
+    },
+    {
+      "type": "text",
+      "id": "p5_texte",
+      "label": "Photo 5, texte",
+      "default": "Le soir venu, le même petit lien au poignet"
+    },
+    {
+      "type": "text",
+      "id": "p5_lieu",
+      "label": "Photo 5, lieu",
+      "default": "Le soir, en terrasse"
+    },
+    {
+      "type": "text",
+      "id": "fin",
+      "label": "Phrase",
+      "default": "Discret au quotidien, il dit « nous » sans que tu aies à l’expliquer"
+    },
+    {
+      "type": "text",
+      "id": "bouton",
+      "label": "Bouton",
+      "default": "Offrir le Duo Attache"
+    },
+    {
+      "type": "url",
+      "id": "lien",
+      "label": "Lien du bouton"
+    },
+    {
+      "type": "text",
+      "id": "suite",
+      "label": "Fin du lien",
+      "default": "?lot=2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Photos au quotidien"
+    }
+  ]
+}
+{% endschema %}

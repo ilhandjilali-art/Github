@@ -1,0 +1,70 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+  assign cache = false
+  if c.cacher contains k
+    assign cache = true
+  endif
+-%}
+{%- unless cache -%}
+<section class="at-qu" data-s="{{ k }}">
+  <div class="at-qu__c">
+    {%- render 'att-img', c: c, k: k, s: st, n: 'photo', alt: '', t: '(min-width:900px) 1160px, 92vw', l: 1100 -%}
+    <div>
+      <p class="at-eti" data-e="{{ k }}_etiquette">{% render 'att-t', c: c, k: k, s: st, n: 'etiquette' %}</p>
+      <h2 data-e="{{ k }}_titre">{% render 'att-t', c: c, k: k, s: st, n: 'titre' %}</h2>
+      <p data-e="{{ k }}_texte">{% render 'att-t', c: c, k: k, s: st, n: 'texte' %}</p>
+    </div>
+  </div>
+  <a class="at-b at-b--p" href="{{ st.lien }}">{% render 'att-icone', i: 'bulle' %}<span data-e="{{ k }}_bouton">{% render 'att-t', c: c, k: k, s: st, n: 'bouton' %}</span></a>
+</section>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Une question ?",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "photo",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "etiquette",
+      "label": "Étiquette",
+      "default": "Réponse sous 2 jours ouvrés"
+    },
+    {
+      "type": "textarea",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Une question avant d’offrir ? Écris-nous."
+    },
+    {
+      "type": "textarea",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Une taille, une gravure, un colis : pose ta question avant ou après ta commande."
+    },
+    {
+      "type": "text",
+      "id": "bouton",
+      "label": "Bouton",
+      "default": "Écris-nous"
+    },
+    {
+      "type": "url",
+      "id": "lien",
+      "label": "Lien du bouton"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Une question ?"
+    }
+  ]
+}
+{% endschema %}

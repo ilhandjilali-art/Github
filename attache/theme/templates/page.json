@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "texte": {
+      "type": "att-page",
+      "settings": {}
+    }
+  },
+  "order": [
+    "texte"
+  ]
+}

@@ -1,0 +1,29 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+  assign cache = false
+  if c.cacher contains k
+    assign cache = true
+  endif
+-%}
+{%- unless cache -%}
+<section class="at-qu" data-s="{{ k }}">
+  <div class="at-qu__c">
+    {%- render 'att-img', c: c, k: k, s: st, n: 'photo', alt: '', t: '(min-width:900px) 1160px, 92vw', l: 1100 -%}
+    <div>
+      <p class="at-eti" data-e="{{ k }}_etiquette">{% render 'att-t', c: c, k: k, s: st, n: 'etiquette' %}</p>
+      <h2 data-e="{{ k }}_titre">{% render 'att-t', c: c, k: k, s: st, n: 'titre' %}</h2>
+      <p data-e="{{ k }}_texte">{% render 'att-t', c: c, k: k, s: st, n: 'texte' %}</p>
+    </div>
+  </div>
+  <a class="at-b at-b--p" href="{{ st.lien }}">{% render 'att-icone', i: 'bulle' %}<span data-e="{{ k }}_bouton">{% render 'att-t', c: c, k: k, s: st, n: 'bouton' %}</span></a>
+</section>
+{%- endunless -%}
+===champs Une question ?
+photo | image_picker | Photo
+etiquette | text | Étiquette | Réponse sous 2 jours ouvrés
+titre | textarea | Titre | Une question avant d’offrir ? Écris-nous.
+texte | textarea | Texte | Une taille, une gravure, un colis : pose ta question avant ou après ta commande.
+bouton | text | Bouton | Écris-nous
+lien | url | Lien du bouton

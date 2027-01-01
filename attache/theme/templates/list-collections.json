@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "rayons": {
+      "type": "att-rayons",
+      "settings": {}
+    }
+  },
+  "order": [
+    "rayons"
+  ]
+}

@@ -1,0 +1,38 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+  assign cache = false
+  if c.cacher contains k
+    assign cache = true
+  endif
+  assign n = 0
+-%}
+{%- unless cache or st.collection.products.size == 0 -%}
+<section class="at-gr at-gr--{{ st.fond }}" data-s="{{ k }}">
+  {%- if st.fond == 'beige' -%}{%- render 'att-vague', f: 'var(--beige)', cl: 'at-gr__v' -%}{%- endif -%}
+  <div class="at-gr__in">
+    <div class="at-gr__t">
+      <h2 class="at-t2" data-e="{{ k }}_titre">{% render 'att-t', c: c, k: k, s: st, n: 'titre' %}</h2>
+      <p data-e="{{ k }}_texte">{% render 'att-t', c: c, k: k, s: st, n: 'texte' %}</p>
+    </div>
+    <div class="at-gr__l">
+      {%- for b in st.collection.products -%}
+        {%- if b.handle == product.handle or b.handle == st.sauf -%}{%- continue -%}{%- endif -%}
+        {%- if n >= st.nombre -%}{%- break -%}{%- endif -%}
+        {%- render 'att-bijou', b: b -%}
+        {%- assign n = n | plus: 1 -%}
+      {%- endfor -%}
+    </div>
+    <a class="at-b at-b--v" href="{{ st.collection.url }}"><span data-e="{{ k }}_bouton">{% render 'att-t', c: c, k: k, s: st, n: 'bouton' %}</span>{% render 'att-icone', i: 'fleche' %}</a>
+  </div>
+</section>
+{%- endunless -%}
+===champs Grille de bijoux
+titre | textarea | Titre | D’autres liens *à porter*
+texte | textarea | Texte | Des bracelets aimantés, des colliers à deux prénoms, des petits cadeaux qui disent la même chose.
+collection | collection | Collection
+nombre | range:2:12:1 | Nombre de bijoux | 4
+sauf | text | Ne pas montrer (identifiant) | bracelet-de-couple-grave
+fond | select:creme=Crème,beige=Beige | Fond | creme
+bouton | text | Bouton | Voir tous les bijoux

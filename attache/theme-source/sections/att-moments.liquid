@@ -1,0 +1,73 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+  assign cache = false
+  if c.cacher contains k
+    assign cache = true
+  endif
+-%}
+{%- unless cache -%}
+<section class="at-mo" data-s="{{ k }}">
+  <div class="at-mo__c">
+    <div class="at-mo__p">{%- render 'att-img', c: c, k: k, s: st, n: 'photo', alt: st.alt, t: '(min-width:900px) 560px, 84vw' -%}</div>
+    <div class="at-mo__x">
+      <dl>
+        {%- for i in (1..4) -%}
+          {%- liquid
+            assign nt = 's' | append: i | append: '_nom'
+            assign nx = 's' | append: i | append: '_valeur'
+          -%}
+          {%- if st[nt] != blank -%}<div><dt data-e="{{ k }}_{{ nt }}">{% render 'att-t', c: c, k: k, s: st, n: nt %}</dt><dd data-e="{{ k }}_{{ nx }}">{% render 'att-t', c: c, k: k, s: st, n: nx %}</dd></div>{%- endif -%}
+        {%- endfor -%}
+      </dl>
+      <p data-e="{{ k }}_invite">{% render 'att-t', c: c, k: k, s: st, n: 'invite' %}</p>
+      <div class="at-mo__l">
+        {%- for i in (1..4) -%}
+          {%- liquid
+            assign np = 'm' | append: i | append: '_photo'
+            assign nn = 'm' | append: i | append: '_nom'
+            assign nt = 'm' | append: i | append: '_titre'
+            assign nx = 'm' | append: i | append: '_texte'
+          -%}
+          <button type="button" data-ouvre="{{ k }}-{{ i }}" aria-haspopup="dialog">{%- render 'att-img', c: c, k: k, s: st, n: np, alt: '', t: '90px', l: 240 -%}<span data-e="{{ k }}_{{ nn }}">{% render 'att-t', c: c, k: k, s: st, n: nn %}</span></button>
+          <dialog class="at-mo__d" id="{{ k }}-{{ i }}" aria-label="{{ st[nt] | escape }}">
+            <button type="button" class="at-mo__f" data-ferme aria-label="Fermer">{% render 'att-icone', i: 'x' %}</button>
+            {%- render 'att-img', c: c, k: k, s: st, n: np, alt: st[nt], t: '(min-width:900px) 420px, 84vw' -%}
+            <h3 data-e="{{ k }}_{{ nt }}">{% render 'att-t', c: c, k: k, s: st, n: nt %}</h3>
+            <p data-e="{{ k }}_{{ nx }}">{% render 'att-t', c: c, k: k, s: st, n: nx %}</p>
+          </dialog>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+{%- endunless -%}
+===champs Instants portés
+photo | image_picker | Photo
+alt | text | Description de la photo | Une tasse de café tenue à deux mains, le bracelet au poignet
+s1_nom | text | Ligne 1, nom | Les maillons
+s1_valeur | text | Ligne 1, valeur | Deux, reliés
+s2_nom | text | Ligne 2, nom | La corde
+s2_valeur | text | Ligne 2, valeur | Réglable jusqu’à 24 cm
+s3_nom | text | Ligne 3, nom | La gravure
+s3_valeur | text | Ligne 3, valeur | Un prénom par maillon
+s4_nom | text | Ligne 4, nom | Le poids
+s4_valeur | text | Ligne 4, valeur | Environ 5 g
+invite | text | Invitation | Touche un instant pour le voir de plus près
+m1_photo | image_picker | Instant 1, photo
+m1_nom | text | Instant 1, nom | Café du matin
+m1_titre | text | Instant 1, titre | Le premier geste du matin
+m1_texte | textarea | Instant 1, texte | Il est déjà au poignet quand tu prends ta tasse.
+m2_photo | image_picker | Instant 2, photo
+m2_nom | text | Instant 2, nom | Au bureau
+m2_titre | text | Instant 2, titre | Au travail, il reste là
+m2_texte | textarea | Instant 2, texte | La corde est fine : elle passe sous une manche et ne gêne pas pour écrire.
+m3_photo | image_picker | Instant 3, photo
+m3_nom | text | Instant 3, nom | Main dans la main
+m3_titre | text | Instant 3, titre | Main dans la main
+m3_texte | textarea | Instant 3, texte | Deux bracelets assortis, chacun le sien, avec les deux mêmes prénoms.
+m4_photo | image_picker | Instant 4, photo
+m4_nom | text | Instant 4, nom | Le soir rentré
+m4_titre | text | Instant 4, titre | Le soir, il est encore là
+m4_texte | textarea | Instant 4, texte | On le retire pour la douche et la mer, on le garde pour tout le reste.

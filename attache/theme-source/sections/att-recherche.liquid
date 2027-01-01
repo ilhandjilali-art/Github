@@ -1,0 +1,13 @@
+<section class="at-ra">
+  {%- paginate search.results by 24 -%}
+  <h1 class="at-t1">{% if search.performed %}Résultats pour « {{ search.terms | escape }} »{% else %}Rechercher{% endif %}</h1>
+  <form class="at-menu__r at-rc" action="{{ routes.search_url }}" method="get" role="search">{% render 'att-icone', i: 'loupe' %}<label class="sr" for="rc-q">Rechercher un produit</label><input id="rc-q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="Rechercher un produit…"><input type="hidden" name="type" value="product"><button class="at-b" type="submit">Chercher</button></form>
+  {%- if search.performed -%}
+    <p class="at-ra__c">{{ search.results_count }} résultat{% if search.results_count > 1 %}s{% endif %}</p>
+    {%- if search.results_count == 0 -%}<div class="at-vide"><p>Rien trouvé. Essaie « bracelet », « collier » ou « prénom ».</p><a class="at-b" href="{{ collections['cadeaux'].url | default: routes.all_products_collection_url }}">Voir tous les bijoux</a></div>{%- endif -%}
+    <div class="at-gr__l">{%- for b in search.results -%}{%- if b.object_type == 'product' -%}{%- render 'att-bijou', b: b -%}{%- endif -%}{%- endfor -%}</div>
+  {%- endif -%}
+  {%- render 'att-pages', paginate: paginate -%}
+  {%- endpaginate -%}
+</section>
+===champs Recherche

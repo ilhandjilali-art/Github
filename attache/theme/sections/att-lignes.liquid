@@ -1,0 +1,137 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+  assign cache = false
+  if c.cacher contains k
+    assign cache = true
+  endif
+-%}
+{%- unless cache -%}
+<section class="at-li at-li--{{ st.forme }}" data-s="{{ k }}">
+  {%- render 'att-vague', f: 'var(--beige)', cl: 'at-li__v' -%}
+  <div class="at-li__in">
+    <div class="at-li__p" data-app>{%- render 'att-img', c: c, k: k, s: st, n: 'photo', alt: st.alt, t: '(min-width:900px) 520px, 100vw' -%}</div>
+    <div class="at-li__x">
+      <h2 class="at-t2" data-e="{{ k }}_titre">{% render 'att-t', c: c, k: k, s: st, n: 'titre' %}</h2>
+      <p data-e="{{ k }}_texte">{% render 'att-t', c: c, k: k, s: st, n: 'texte' %}</p>
+      <dl>
+        {%- for i in (1..4) -%}
+          {%- liquid
+            assign nt = 'l' | append: i | append: '_mot'
+            assign nx = 'l' | append: i | append: '_texte'
+          -%}
+          {%- if st[nt] != blank -%}<div><dt data-e="{{ k }}_{{ nt }}">{% render 'att-t', c: c, k: k, s: st, n: nt %}</dt><dd data-e="{{ k }}_{{ nx }}">{% render 'att-t', c: c, k: k, s: st, n: nx %}</dd></div>{%- endif -%}
+        {%- endfor -%}
+      </dl>
+      <p class="at-li__f" data-e="{{ k }}_fin">{% render 'att-t', c: c, k: k, s: st, n: 'fin' %}</p>
+    </div>
+  </div>
+</section>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Photo et petites lignes",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "photo",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Description de la photo"
+    },
+    {
+      "type": "select",
+      "id": "forme",
+      "label": "Forme de la photo",
+      "options": [
+        {
+          "value": "arche",
+          "label": "Arche"
+        },
+        {
+          "value": "ovale",
+          "label": "Ovale"
+        }
+      ],
+      "default": "arche"
+    },
+    {
+      "type": "textarea",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Ce qu’on lit au poignet, *vos deux prénoms*"
+    },
+    {
+      "type": "textarea",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Deux maillons reliés, un prénom sur chacun, visibles au premier regard."
+    },
+    {
+      "type": "text",
+      "id": "l1_mot",
+      "label": "Ligne 1, mot",
+      "default": "Ton prénom"
+    },
+    {
+      "type": "text",
+      "id": "l1_texte",
+      "label": "Ligne 1, texte",
+      "default": "gravé en clair sur le premier maillon"
+    },
+    {
+      "type": "text",
+      "id": "l2_mot",
+      "label": "Ligne 2, mot",
+      "default": "Le sien"
+    },
+    {
+      "type": "text",
+      "id": "l2_texte",
+      "label": "Ligne 2, texte",
+      "default": "juste à côté, sur le maillon relié"
+    },
+    {
+      "type": "text",
+      "id": "l3_mot",
+      "label": "Ligne 3, mot",
+      "default": "Le matin"
+    },
+    {
+      "type": "text",
+      "id": "l3_texte",
+      "label": "Ligne 3, texte",
+      "default": "il passe au poignet sans y penser"
+    },
+    {
+      "type": "text",
+      "id": "l4_mot",
+      "label": "Ligne 4, mot",
+      "default": "Le soir"
+    },
+    {
+      "type": "text",
+      "id": "l4_texte",
+      "label": "Ligne 4, texte",
+      "default": "il reste là, avec vos deux prénoms"
+    },
+    {
+      "type": "text",
+      "id": "fin",
+      "label": "Phrase de fin",
+      "default": "Un cadeau qui se lit tout seul, sans phrase toute faite"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Photo et petites lignes"
+    }
+  ]
+}
+{% endschema %}

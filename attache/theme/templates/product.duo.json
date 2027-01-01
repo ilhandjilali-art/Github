@@ -1,0 +1,93 @@
+{
+  "sections": {
+    "fiche": {
+      "type": "att-produit",
+      "settings": {
+        "question": "Pour toi seul ou pour vous deux ?"
+      }
+    },
+    "matiere": {
+      "type": "att-lignes",
+      "settings": {
+        "photo": "shopify://shop_images/9c38a1e7-19a5-4162-a386-e8bed2af1fca-section_1798818064653_dea7d9.png",
+        "forme": "ovale",
+        "alt": "Bracelet en corde noire et maillons argentés gravés, posé sur du lin clair",
+        "titre": "Deux maillons, *une corde*, et c’est tout",
+        "texte": "Ce que tu lui offres, vu de près.",
+        "l1_mot": "La corde",
+        "l1_texte": "elle coulisse entre deux nœuds, jusqu’à 24 cm de tour",
+        "l2_mot": "Les maillons",
+        "l2_texte": "reliés l’un à l’autre, argentés ou dorés",
+        "l3_mot": "La gravure",
+        "l3_texte": "un prénom sur chaque maillon, en majuscules",
+        "l4_mot": "Le poids",
+        "l4_texte": "environ 5 g, on l’oublie vite",
+        "fin": "Deux prénoms, une corde qui se règle, rien de plus"
+      }
+    },
+    "matin": {
+      "type": "att-carte",
+      "settings": {
+        "photo": "shopify://shop_images/7f758d11-2346-4bc3-99c2-022532785177-section_1798818064653_81d250.png",
+        "alt": "Une main tient une tasse près d’une fenêtre, bracelet vert et doré au poignet"
+      }
+    },
+    "offrir": {
+      "type": "att-offrir",
+      "settings": {}
+    },
+    "paire": {
+      "type": "att-carte",
+      "settings": {
+        "photo": "shopify://shop_images/d8dfd781-c4c8-4ca8-9526-4a5ab95fd477-section_1798818064653_a94688.png",
+        "alt": "Deux mains qui se tiennent, un bracelet doré et un bracelet argenté",
+        "format": "large",
+        "etiquette": "Duo assorti",
+        "titre": "Les deux bracelets, portés à deux"
+      }
+    },
+    "instants": {
+      "type": "att-moments",
+      "settings": {
+        "photo": "shopify://shop_images/18284721-d5dd-4166-a689-2cba5c699461-section_1798818064653_e754c0.png",
+        "m1_photo": "shopify://shop_images/18284721-d5dd-4166-a689-2cba5c699461-section_1798818064653_e754c0.png",
+        "m2_photo": "shopify://shop_images/92f33738-62de-4772-9b7f-b4ee63996f7d-section_1798818064653_556772.png",
+        "m3_photo": "shopify://shop_images/06533570-2db8-4831-a251-065c91444311-section_1798818064653_ae9d64.png",
+        "m4_photo": "shopify://shop_images/8e6f916c-396e-4d12-a560-1abe303d3036-section_1798818064653_689833.png"
+      }
+    },
+    "aide": {
+      "type": "att-question",
+      "settings": {
+        "photo": "shopify://shop_images/47cdd10d-e9a0-4fde-a3e6-dd5aa07416c6-section_1798818064653_798149.png",
+        "lien": "shopify://pages/contact"
+      }
+    },
+    "faq": {
+      "type": "att-faq",
+      "settings": {}
+    },
+    "voisins": {
+      "type": "att-grille",
+      "settings": {
+        "titre": "À offrir *avec*",
+        "texte": "Des bijoux du même esprit, à porter à deux ou à garder pour soi.",
+        "collection": "cadeaux",
+        "nombre": 4,
+        "sauf": "",
+        "fond": "beige"
+      }
+    }
+  },
+  "order": [
+    "fiche",
+    "matiere",
+    "matin",
+    "offrir",
+    "paire",
+    "instants",
+    "aide",
+    "faq",
+    "voisins"
+  ]
+}

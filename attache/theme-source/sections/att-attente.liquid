@@ -1,0 +1,25 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = 'attente'
+  assign st = section.settings
+-%}
+<section class="at-at">
+  <div class="at-at__p">{%- render 'att-img', c: c, k: k, s: st, n: 'photo', alt: '', t: '(min-width:900px) 55vw, 100vw', w: 1008, h: 1792, tot: true -%}</div>
+  <div class="at-at__x">
+    {%- render 'att-img', c: c, k: k, s: st, n: 'logo', alt: settings.marque, t: '180px', l: 360, w: 1200, h: 314 -%}
+    <h1 data-e="{{ k }}_titre">{% render 'att-t', c: c, k: k, s: st, n: 'titre' %}</h1>
+    <p data-e="{{ k }}_texte">{% render 'att-t', c: c, k: k, s: st, n: 'texte' %}</p>
+    <details><summary>J’ai le mot de passe</summary>
+      {%- form 'storefront_password' -%}
+        {%- if form.errors -%}<p class="at-nok" role="alert">Ce n’est pas le bon mot de passe.</p>{%- endif -%}
+        <label class="at-in"><input type="password" name="password" autocomplete="current-password" required placeholder=" "><span>Mot de passe</span></label>
+        <button class="at-b" type="submit">Entrer</button>
+      {%- endform -%}
+    </details>
+  </div>
+</section>
+===champs Boutique fermée
+logo | image_picker | Logo
+photo | image_picker | Photo
+titre | textarea | Titre | Bientôt *au poignet*
+texte | textarea | Texte | La boutique Attache ouvre très vite : des bijoux à deux prénoms, à offrir et à garder.

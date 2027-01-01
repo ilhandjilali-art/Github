@@ -1,0 +1,29 @@
+{%- comment -%} Texte modifiable : d'abord la valeur enregistrée depuis l'interface, sinon le réglage de la section. *mot* = italique. {prix} {duo} {barre} {eco} = prix réels du bracelet. {%- endcomment -%}
+{%- liquid
+  assign cle = k | append: '_' | append: n
+  assign v = c[cle]
+  if v == blank
+    assign v = s[n]
+  endif
+  if v contains '{'
+    assign b = all_products['bracelet-de-couple-grave']
+    assign u = b.price
+    assign r = b.metafields.attache.fiche.value.duo.remise | default: 490
+    assign t2 = u | times: 2
+    assign d = t2 | minus: r
+    assign xp = u | money_without_currency | replace: '.', ',' | append: ' €'
+    assign xb = t2 | money_without_currency | replace: '.', ',' | append: ' €'
+    assign xd = d | money_without_currency | replace: '.', ',' | append: ' €'
+    assign xr = r | money_without_currency | replace: '.', ',' | append: ' €'
+    assign v = v | replace: '{prix}', xp | replace: '{barre}', xb | replace: '{duo}', xd | replace: '{eco}', xr
+  endif
+-%}
+{%- if brut -%}
+  {{- v | escape -}}
+{%- else -%}
+  {%- assign morceaux = v | escape | newline_to_br | split: '*' -%}
+  {%- for m in morceaux -%}
+    {%- assign pair = forloop.index0 | modulo: 2 -%}
+    {%- if pair == 1 -%}<em>{{ m }}</em>{%- else -%}{{ m }}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

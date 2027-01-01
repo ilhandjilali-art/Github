@@ -1,0 +1,13 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign ti = settings.police_titre
+  assign co = settings.police_texte
+-%}
+{%- style -%}
+  {{ ti | font_face: font_display: 'swap' }}
+  {{ ti | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+  {{ ti | font_modify: 'weight', '700' | font_face: font_display: 'swap' }}
+  {{ co | font_face: font_display: 'swap' }}
+  {{ co | font_modify: 'weight', '700' | font_face: font_display: 'swap' }}
+  :root{--titre:{{ ti.family }},{{ ti.fallback_families }};--corps:{{ co.family }},{{ co.fallback_families }};--creme:{{ c.couleur_fond | default: settings.couleur_fond }};--beige:{{ c.couleur_beige | default: settings.couleur_beige }};--vert:{{ c.couleur_vert | default: settings.couleur_vert }};--vert2:color-mix(in srgb,var(--vert) 88%,#5f9a72);--bouton:{{ c.couleur_bouton | default: settings.couleur_bouton }};--nuit:{{ settings.couleur_nuit }};--or:{{ c.couleur_accent | default: settings.couleur_accent }};--gris:#d9d8d2;--trait:#d8d4c9;--texte:#2b2f29;--doux:#63655e}
+{%- endstyle -%}

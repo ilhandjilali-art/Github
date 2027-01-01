@@ -1,0 +1,8 @@
+<section class="at-ra">
+  {%- paginate blog.articles by 12 -%}
+  <h1 class="at-t1">{{ blog.title | escape }}</h1>
+  <div class="at-gr__l">{%- for a in blog.articles -%}<article class="at-bj"><a class="at-bj__i" href="{{ a.url }}" tabindex="-1" aria-hidden="true">{%- if a.image -%}<img src="{{ a.image | image_url: width: 600 }}" alt="" width="600" height="600" loading="lazy">{%- endif -%}</a><h3><a href="{{ a.url }}">{{ a.title | escape }}</a></h3><p>{{ a.excerpt_or_content | strip_html | truncate: 120 }}</p></article>{%- endfor -%}</div>
+  {%- render 'att-pages', paginate: paginate -%}
+  {%- endpaginate -%}
+</section>
+===champs Journal

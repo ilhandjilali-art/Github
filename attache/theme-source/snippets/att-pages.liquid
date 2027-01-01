@@ -1,0 +1,7 @@
+{%- if paginate.pages > 1 -%}
+<nav class="at-pg" aria-label="Pages">
+  {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" aria-label="Page précédente">{% render 'att-icone', i: 'gauche' %}</a>{%- endif -%}
+  {%- for x in paginate.parts -%}{%- if x.is_link -%}<a href="{{ x.url }}">{{ x.title }}</a>{%- else -%}<span{% if x.title == paginate.current_page %} aria-current="page"{% endif %}>{{ x.title }}</span>{%- endif -%}{%- endfor -%}
+  {%- if paginate.next -%}<a href="{{ paginate.next.url }}" aria-label="Page suivante">{% render 'att-icone', i: 'droite' %}</a>{%- endif -%}
+</nav>
+{%- endif -%}

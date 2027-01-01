@@ -1,0 +1,165 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+-%}
+<footer class="at-f" data-s="{{ k }}">
+  <div class="at-f__in">
+    <ul class="at-f__r">
+      {%- for i in (1..4) -%}
+        {%- liquid
+          assign nt = 'r' | append: i | append: '_titre'
+          assign nx = 'r' | append: i | append: '_texte'
+          case i
+            when 1
+              assign ic = 'camion'
+            when 2
+              assign ic = 'retour'
+            when 3
+              assign ic = 'cadenas'
+            else
+              assign ic = 'bulle'
+          endcase
+        -%}
+        <li>{% render 'att-icone', i: ic %}<div><b data-e="{{ k }}_{{ nt }}">{% render 'att-t', c: c, k: k, s: st, n: nt %}</b><span data-e="{{ k }}_{{ nx }}">{% render 'att-t', c: c, k: k, s: st, n: nx %}</span></div></li>
+      {%- endfor -%}
+    </ul>
+    <div class="at-f__g">
+      <div class="at-f__m">
+        {%- render 'att-img', c: c, k: k, s: st, n: 'logo', alt: settings.marque, t: '130px', l: 360, w: 800, h: 209 -%}
+        <p data-e="{{ k }}_phrase">{% render 'att-t', c: c, k: k, s: st, n: 'phrase' %}</p>
+      </div>
+      {%- for i in (1..3) -%}
+        {%- liquid
+          assign nt = 'c' | append: i | append: '_titre'
+          assign nm = 'c' | append: i | append: '_menu'
+          assign m = linklists[st[nm]]
+        -%}
+        <details class="at-f__c" open>
+          <summary><span data-e="{{ k }}_{{ nt }}">{% render 'att-t', c: c, k: k, s: st, n: nt %}</span><i aria-hidden="true"></i></summary>
+          <ul>{%- for l in m.links -%}<li><a href="{{ l.url }}">{{ l.title | escape }}</a></li>{%- endfor -%}</ul>
+        </details>
+      {%- endfor -%}
+    </div>
+    <p class="at-f__mot" aria-hidden="true">Attache</p>
+    <div class="at-f__b">
+      <small>© {{ 'now' | date: '%Y' }} {{ settings.marque | escape }} · Tous droits réservés</small>
+      {%- if shop.enabled_payment_types.size > 0 -%}
+      <ul class="at-f__p" aria-label="Moyens de paiement acceptés">{%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}</ul>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Pied de page Attache",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Quatre repères"
+    },
+    {
+      "type": "text",
+      "id": "r1_titre",
+      "label": "Repère 1, titre",
+      "default": "Livraison suivie"
+    },
+    {
+      "type": "textarea",
+      "id": "r1_texte",
+      "label": "Repère 1, texte",
+      "default": "Offerte dès 32,90 € de panier, sinon 4,90 € en France."
+    },
+    {
+      "type": "text",
+      "id": "r2_titre",
+      "label": "Repère 2, titre",
+      "default": "Un défaut ?"
+    },
+    {
+      "type": "textarea",
+      "id": "r2_texte",
+      "label": "Repère 2, texte",
+      "default": "On remplace ou on rembourse. Retour sous 14 jours sans gravure."
+    },
+    {
+      "type": "text",
+      "id": "r3_titre",
+      "label": "Repère 3, titre",
+      "default": "Paiement sécurisé"
+    },
+    {
+      "type": "textarea",
+      "id": "r3_texte",
+      "label": "Repère 3, texte",
+      "default": "Tes données de carte ne passent jamais par nous."
+    },
+    {
+      "type": "text",
+      "id": "r4_titre",
+      "label": "Repère 4, titre",
+      "default": "Tu nous écris, on répond"
+    },
+    {
+      "type": "textarea",
+      "id": "r4_texte",
+      "label": "Repère 4, texte",
+      "default": "Réponse sous 2 jours ouvrés à tes questions."
+    },
+    {
+      "type": "header",
+      "content": "Marque"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo clair"
+    },
+    {
+      "type": "textarea",
+      "id": "phrase",
+      "label": "Phrase",
+      "default": "Des bijoux à deux prénoms, que tu offres et que l’autre garde au poignet tous les jours."
+    },
+    {
+      "type": "header",
+      "content": "Colonnes"
+    },
+    {
+      "type": "text",
+      "id": "c1_titre",
+      "label": "Colonne 1, titre",
+      "default": "Boutique"
+    },
+    {
+      "type": "link_list",
+      "id": "c1_menu",
+      "label": "Colonne 1, menu"
+    },
+    {
+      "type": "text",
+      "id": "c2_titre",
+      "label": "Colonne 2, titre",
+      "default": "Aide"
+    },
+    {
+      "type": "link_list",
+      "id": "c2_menu",
+      "label": "Colonne 2, menu"
+    },
+    {
+      "type": "text",
+      "id": "c3_titre",
+      "label": "Colonne 3, titre",
+      "default": "La marque"
+    },
+    {
+      "type": "link_list",
+      "id": "c3_menu",
+      "label": "Colonne 3, menu"
+    }
+  ]
+}
+{% endschema %}

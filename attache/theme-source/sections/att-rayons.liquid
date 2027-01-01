@@ -1,0 +1,11 @@
+<section class="at-ra">
+  <h1 class="at-t1">Les rayons</h1>
+  <div class="at-gr__l">
+    {%- for r in collections -%}
+      {%- if r.products_count == 0 or r.handle == 'frontpage' -%}{%- continue -%}{%- endif -%}
+      {%- assign im = r.featured_image | default: r.products.first.featured_image -%}
+      <article class="at-bj"><a class="at-bj__i" href="{{ r.url }}" tabindex="-1" aria-hidden="true">{%- if im -%}<img src="{{ im | image_url: width: 500 }}" alt="" width="500" height="500" loading="lazy">{%- endif -%}</a><h3><a href="{{ r.url }}">{{ r.title | escape }}</a></h3><p>{{ r.products_count }} bijou{% if r.products_count > 1 %}x{% endif %}</p></article>
+    {%- endfor -%}
+  </div>
+</section>
+===champs Tous les rayons

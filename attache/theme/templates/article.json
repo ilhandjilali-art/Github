@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "article": {
+      "type": "att-article",
+      "settings": {}
+    }
+  },
+  "order": [
+    "article"
+  ]
+}

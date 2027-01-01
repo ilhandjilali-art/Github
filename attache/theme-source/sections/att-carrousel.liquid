@@ -1,0 +1,58 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+  assign cache = false
+  if c.cacher contains k
+    assign cache = true
+  endif
+-%}
+{%- unless cache -%}
+<section class="at-ca" data-s="{{ k }}">
+  {%- render 'att-vague', f: 'var(--vert)', cl: 'at-ca__v' -%}
+  <p class="at-ca__mot" aria-hidden="true">ATTACHE</p>
+  <div class="at-ca__c">
+    <h2 class="at-t2" data-e="{{ k }}_titre">{% render 'att-t', c: c, k: k, s: st, n: 'titre' %}</h2>
+    <div class="at-ca__p" data-piste tabindex="0" role="group" aria-label="Photos du bracelet porté">
+      {%- for i in (1..5) -%}
+        {%- liquid
+          assign np = 'p' | append: i | append: '_photo'
+          assign nt = 'p' | append: i | append: '_texte'
+          assign nx = 'p' | append: i | append: '_lieu'
+        -%}
+        {%- if st[np] != blank -%}
+        <figure>
+          {%- render 'att-img', c: c, k: k, s: st, n: np, alt: st[nt], t: '(min-width:900px) 340px, 285px', l: 800 -%}
+          <figcaption><span data-e="{{ k }}_{{ nt }}">{% render 'att-t', c: c, k: k, s: st, n: nt %}</span><small data-e="{{ k }}_{{ nx }}">{% render 'att-t', c: c, k: k, s: st, n: nx %}</small></figcaption>
+        </figure>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <i class="at-ca__j" aria-hidden="true"><em data-jauge></em></i>
+    <hr>
+    <p class="at-ca__f" data-e="{{ k }}_fin">{% render 'att-t', c: c, k: k, s: st, n: 'fin' %}</p>
+    <a class="at-b" href="{{ st.lien }}{{ st.suite }}"><span data-e="{{ k }}_bouton">{% render 'att-t', c: c, k: k, s: st, n: 'bouton' %}</span>{% render 'att-icone', i: 'fleche' %}</a>
+  </div>
+</section>
+{%- endunless -%}
+===champs Photos au quotidien
+titre | textarea | Titre | Pensé pour les couples, porté tous les jours
+p1_photo | image_picker | Photo 1
+p1_texte | text | Photo 1, texte | Deux poignets côte à côte, deux bracelets assortis
+p1_lieu | text | Photo 1, lieu | Au café, à deux
+p2_photo | image_picker | Photo 2
+p2_texte | text | Photo 2, texte | Corde grise et maillons dorés, du matin au soir
+p2_lieu | text | Photo 2, lieu | Porté tous les jours
+p3_photo | image_picker | Photo 3
+p3_texte | text | Photo 3, texte | Assez fin pour se faire oublier au clavier
+p3_lieu | text | Photo 3, lieu | Une journée de travail
+p4_photo | image_picker | Photo 4
+p4_texte | text | Photo 4, texte | Un petit lien visible quand vos mains se croisent
+p4_lieu | text | Photo 4, lieu | À la table du matin
+p5_photo | image_picker | Photo 5
+p5_texte | text | Photo 5, texte | Le soir venu, le même petit lien au poignet
+p5_lieu | text | Photo 5, lieu | Le soir, en terrasse
+fin | text | Phrase | Discret au quotidien, il dit « nous » sans que tu aies à l’expliquer
+bouton | text | Bouton | Offrir le Duo Attache
+lien | url | Lien du bouton
+suite | text | Fin du lien | ?lot=2

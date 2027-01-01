@@ -1,0 +1,15 @@
+{% layout none %}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+  <title>Carte cadeau {{ settings.marque | escape }}</title>
+  {% render 'att-style' %}{{ 'att.css' | asset_url | stylesheet_tag }}{{ content_for_header }}
+</head>
+<body><main class="at-vide at-vide--g">
+  <h1 class="at-t1">Ta carte cadeau</h1>
+  <p class="at-t2">{{ gift_card.balance | money }}</p>
+  {%- if gift_card.enabled == false or gift_card.expired -%}<p>Cette carte n’est plus valable.</p>{%- else -%}<p>Code à saisir au moment de payer :</p><p class="at-eti">{{ gift_card.code | format_code }}</p>{%- endif -%}
+  <a class="at-b" href="{{ shop.url }}">Aller à la boutique</a>
+</main></body>
+</html>

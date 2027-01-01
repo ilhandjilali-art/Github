@@ -1,0 +1,48 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+  assign cache = false
+  if c.cacher contains k
+    assign cache = true
+  endif
+-%}
+{%- unless cache -%}
+<section class="at-of" data-s="{{ k }}">
+  <p class="at-of__s" data-e="{{ k }}_surtitre">{% render 'att-t', c: c, k: k, s: st, n: 'surtitre' %}</p>
+  <h2 class="at-t2" data-e="{{ k }}_titre">{% render 'att-t', c: c, k: k, s: st, n: 'titre' %}</h2>
+  <p data-e="{{ k }}_texte">{% render 'att-t', c: c, k: k, s: st, n: 'texte' %}</p>
+</section>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Texte cadeau",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "surtitre",
+      "label": "Petit titre",
+      "default": "À offrir, puis à porter"
+    },
+    {
+      "type": "textarea",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Le cadeau d’anniversaire *qu’il garde* encore le lendemain"
+    },
+    {
+      "type": "textarea",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Deux prénoms, une corde, rien de plus. Il se règle en tirant sur les deux nœuds et se porte avec tout. Un bracelet coûte {prix}, la paire {duo}, livraison offerte."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Texte cadeau"
+    }
+  ]
+}
+{% endschema %}

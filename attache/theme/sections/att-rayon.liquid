@@ -1,0 +1,39 @@
+{%- liquid
+  assign st = section.settings
+  assign menu = linklists[st.menu]
+-%}
+<section class="at-ra" data-s="rayon">
+  {%- paginate collection.products by 24 -%}
+  <h1 class="at-t1">{{ collection.title | escape }}</h1>
+  {%- if collection.description != blank -%}<div class="at-ra__d">{{ collection.description }}</div>{%- endif -%}
+  {%- if menu.links.size > 0 -%}<nav class="at-ra__n" aria-label="Rayons">{%- for l in menu.links -%}<a href="{{ l.url }}"{% if l.url == collection.url %} aria-current="page"{% endif %}>{{ l.title | escape }}</a>{%- endfor -%}</nav>{%- endif -%}
+  <div class="at-ra__o">
+    <label for="tri">Trier</label>
+    <span class="at-sel"><select id="tri" data-tri>
+      {%- assign tri = collection.sort_by | default: collection.default_sort_by -%}
+      {%- for o in collection.sort_options -%}<option value="{{ o.value }}"{% if o.value == tri %} selected{% endif %}>{{ o.name }}</option>{%- endfor -%}
+    </select>{% render 'att-icone', i: 'bas' %}</span>
+  </div>
+  <p class="at-ra__c">{{ collection.products_count }} bijou{% if collection.products_count > 1 %}x{% endif %}</p>
+  {%- if collection.products_count == 0 -%}
+    <div class="at-vide"><p>Ce rayon est vide pour le moment.</p><a class="at-b" href="{{ collections['cadeaux'].url | default: routes.all_products_collection_url }}">Voir tous les bijoux</a></div>
+  {%- else -%}
+  <div class="at-gr__l">{%- for b in collection.products -%}{%- render 'att-bijou', b: b -%}{%- endfor -%}</div>
+  {%- endif -%}
+  {%- render 'att-pages', paginate: paginate -%}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "Rayon",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Petit menu des rayons"
+    }
+  ]
+}
+{% endschema %}

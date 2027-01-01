@@ -1,0 +1,216 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+  assign cache = false
+  if c.cacher contains k
+    assign cache = true
+  endif
+-%}
+{%- unless cache -%}
+<section class="at-mo" data-s="{{ k }}">
+  <div class="at-mo__c">
+    <div class="at-mo__p">{%- render 'att-img', c: c, k: k, s: st, n: 'photo', alt: st.alt, t: '(min-width:900px) 560px, 84vw' -%}</div>
+    <div class="at-mo__x">
+      <dl>
+        {%- for i in (1..4) -%}
+          {%- liquid
+            assign nt = 's' | append: i | append: '_nom'
+            assign nx = 's' | append: i | append: '_valeur'
+          -%}
+          {%- if st[nt] != blank -%}<div><dt data-e="{{ k }}_{{ nt }}">{% render 'att-t', c: c, k: k, s: st, n: nt %}</dt><dd data-e="{{ k }}_{{ nx }}">{% render 'att-t', c: c, k: k, s: st, n: nx %}</dd></div>{%- endif -%}
+        {%- endfor -%}
+      </dl>
+      <p data-e="{{ k }}_invite">{% render 'att-t', c: c, k: k, s: st, n: 'invite' %}</p>
+      <div class="at-mo__l">
+        {%- for i in (1..4) -%}
+          {%- liquid
+            assign np = 'm' | append: i | append: '_photo'
+            assign nn = 'm' | append: i | append: '_nom'
+            assign nt = 'm' | append: i | append: '_titre'
+            assign nx = 'm' | append: i | append: '_texte'
+          -%}
+          <button type="button" data-ouvre="{{ k }}-{{ i }}" aria-haspopup="dialog">{%- render 'att-img', c: c, k: k, s: st, n: np, alt: '', t: '90px', l: 240 -%}<span data-e="{{ k }}_{{ nn }}">{% render 'att-t', c: c, k: k, s: st, n: nn %}</span></button>
+          <dialog class="at-mo__d" id="{{ k }}-{{ i }}" aria-label="{{ st[nt] | escape }}">
+            <button type="button" class="at-mo__f" data-ferme aria-label="Fermer">{% render 'att-icone', i: 'x' %}</button>
+            {%- render 'att-img', c: c, k: k, s: st, n: np, alt: st[nt], t: '(min-width:900px) 420px, 84vw' -%}
+            <h3 data-e="{{ k }}_{{ nt }}">{% render 'att-t', c: c, k: k, s: st, n: nt %}</h3>
+            <p data-e="{{ k }}_{{ nx }}">{% render 'att-t', c: c, k: k, s: st, n: nx %}</p>
+          </dialog>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Instants portés",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "photo",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Description de la photo",
+      "default": "Une tasse de café tenue à deux mains, le bracelet au poignet"
+    },
+    {
+      "type": "text",
+      "id": "s1_nom",
+      "label": "Ligne 1, nom",
+      "default": "Les maillons"
+    },
+    {
+      "type": "text",
+      "id": "s1_valeur",
+      "label": "Ligne 1, valeur",
+      "default": "Deux, reliés"
+    },
+    {
+      "type": "text",
+      "id": "s2_nom",
+      "label": "Ligne 2, nom",
+      "default": "La corde"
+    },
+    {
+      "type": "text",
+      "id": "s2_valeur",
+      "label": "Ligne 2, valeur",
+      "default": "Réglable jusqu’à 24 cm"
+    },
+    {
+      "type": "text",
+      "id": "s3_nom",
+      "label": "Ligne 3, nom",
+      "default": "La gravure"
+    },
+    {
+      "type": "text",
+      "id": "s3_valeur",
+      "label": "Ligne 3, valeur",
+      "default": "Un prénom par maillon"
+    },
+    {
+      "type": "text",
+      "id": "s4_nom",
+      "label": "Ligne 4, nom",
+      "default": "Le poids"
+    },
+    {
+      "type": "text",
+      "id": "s4_valeur",
+      "label": "Ligne 4, valeur",
+      "default": "Environ 5 g"
+    },
+    {
+      "type": "text",
+      "id": "invite",
+      "label": "Invitation",
+      "default": "Touche un instant pour le voir de plus près"
+    },
+    {
+      "type": "image_picker",
+      "id": "m1_photo",
+      "label": "Instant 1, photo"
+    },
+    {
+      "type": "text",
+      "id": "m1_nom",
+      "label": "Instant 1, nom",
+      "default": "Café du matin"
+    },
+    {
+      "type": "text",
+      "id": "m1_titre",
+      "label": "Instant 1, titre",
+      "default": "Le premier geste du matin"
+    },
+    {
+      "type": "textarea",
+      "id": "m1_texte",
+      "label": "Instant 1, texte",
+      "default": "Il est déjà au poignet quand tu prends ta tasse."
+    },
+    {
+      "type": "image_picker",
+      "id": "m2_photo",
+      "label": "Instant 2, photo"
+    },
+    {
+      "type": "text",
+      "id": "m2_nom",
+      "label": "Instant 2, nom",
+      "default": "Au bureau"
+    },
+    {
+      "type": "text",
+      "id": "m2_titre",
+      "label": "Instant 2, titre",
+      "default": "Au travail, il reste là"
+    },
+    {
+      "type": "textarea",
+      "id": "m2_texte",
+      "label": "Instant 2, texte",
+      "default": "La corde est fine : elle passe sous une manche et ne gêne pas pour écrire."
+    },
+    {
+      "type": "image_picker",
+      "id": "m3_photo",
+      "label": "Instant 3, photo"
+    },
+    {
+      "type": "text",
+      "id": "m3_nom",
+      "label": "Instant 3, nom",
+      "default": "Main dans la main"
+    },
+    {
+      "type": "text",
+      "id": "m3_titre",
+      "label": "Instant 3, titre",
+      "default": "Main dans la main"
+    },
+    {
+      "type": "textarea",
+      "id": "m3_texte",
+      "label": "Instant 3, texte",
+      "default": "Deux bracelets assortis, chacun le sien, avec les deux mêmes prénoms."
+    },
+    {
+      "type": "image_picker",
+      "id": "m4_photo",
+      "label": "Instant 4, photo"
+    },
+    {
+      "type": "text",
+      "id": "m4_nom",
+      "label": "Instant 4, nom",
+      "default": "Le soir rentré"
+    },
+    {
+      "type": "text",
+      "id": "m4_titre",
+      "label": "Instant 4, titre",
+      "default": "Le soir, il est encore là"
+    },
+    {
+      "type": "textarea",
+      "id": "m4_texte",
+      "label": "Instant 4, texte",
+      "default": "On le retire pour la douche et la mer, on le garde pour tout le reste."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Instants portés"
+    }
+  ]
+}
+{% endschema %}

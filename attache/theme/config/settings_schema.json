@@ -1,0 +1,17 @@
+[
+  {"name":"theme_info","theme_name":"Attache","theme_version":"1.0.0","theme_author":"Attache","theme_documentation_url":"https://help.shopify.com","theme_support_url":"https://help.shopify.com"},
+  {"name":"Marque","settings":[
+    {"type":"text","id":"marque","label":"Nom affiché","default":"Attache"},
+    {"type":"image_picker","id":"logo","label":"Logo"},
+    {"type":"image_picker","id":"favicon","label":"Petite icône de l’onglet"}]},
+  {"name":"Couleurs","settings":[
+    {"type":"color","id":"couleur_fond","label":"Fond","default":"#f9f6ef"},
+    {"type":"color","id":"couleur_beige","label":"Bandes beiges","default":"#ede4d5"},
+    {"type":"color","id":"couleur_vert","label":"Vert","default":"#163925"},
+    {"type":"color","id":"couleur_bouton","label":"Boutons","default":"#18211a"},
+    {"type":"color","id":"couleur_nuit","label":"Titres","default":"#18211a"},
+    {"type":"color","id":"couleur_accent","label":"Mots en italique","default":"#7a5a1e"}]},
+  {"name":"Polices","settings":[
+    {"type":"font_picker","id":"police_titre","label":"Titres","default":"playfair_display_n5"},
+    {"type":"font_picker","id":"police_texte","label":"Textes","default":"jost_n4"}]}
+]

@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "rayon": {
+      "type": "att-rayon",
+      "settings": {
+        "menu": "attache-rayons"
+      }
+    }
+  },
+  "order": [
+    "rayon"
+  ]
+}

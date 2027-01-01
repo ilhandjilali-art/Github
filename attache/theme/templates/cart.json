@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "panier": {
+      "type": "att-panier",
+      "settings": {}
+    }
+  },
+  "order": [
+    "panier"
+  ]
+}

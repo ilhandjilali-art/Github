@@ -1,0 +1,98 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+  assign cache = false
+  if c.cacher contains k
+    assign cache = true
+  endif
+  assign n = 0
+-%}
+{%- unless cache or st.collection.products.size == 0 -%}
+<section class="at-gr at-gr--{{ st.fond }}" data-s="{{ k }}">
+  {%- if st.fond == 'beige' -%}{%- render 'att-vague', f: 'var(--beige)', cl: 'at-gr__v' -%}{%- endif -%}
+  <div class="at-gr__in">
+    <div class="at-gr__t">
+      <h2 class="at-t2" data-e="{{ k }}_titre">{% render 'att-t', c: c, k: k, s: st, n: 'titre' %}</h2>
+      <p data-e="{{ k }}_texte">{% render 'att-t', c: c, k: k, s: st, n: 'texte' %}</p>
+    </div>
+    <div class="at-gr__l">
+      {%- for b in st.collection.products -%}
+        {%- if b.handle == product.handle or b.handle == st.sauf -%}{%- continue -%}{%- endif -%}
+        {%- if n >= st.nombre -%}{%- break -%}{%- endif -%}
+        {%- render 'att-bijou', b: b -%}
+        {%- assign n = n | plus: 1 -%}
+      {%- endfor -%}
+    </div>
+    <a class="at-b at-b--v" href="{{ st.collection.url }}"><span data-e="{{ k }}_bouton">{% render 'att-t', c: c, k: k, s: st, n: 'bouton' %}</span>{% render 'att-icone', i: 'fleche' %}</a>
+  </div>
+</section>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Grille de bijoux",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "titre",
+      "label": "Titre",
+      "default": "D’autres liens *à porter*"
+    },
+    {
+      "type": "textarea",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Des bracelets aimantés, des colliers à deux prénoms, des petits cadeaux qui disent la même chose."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "nombre",
+      "label": "Nombre de bijoux",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "text",
+      "id": "sauf",
+      "label": "Ne pas montrer (identifiant)",
+      "default": "bracelet-de-couple-grave"
+    },
+    {
+      "type": "select",
+      "id": "fond",
+      "label": "Fond",
+      "options": [
+        {
+          "value": "creme",
+          "label": "Crème"
+        },
+        {
+          "value": "beige",
+          "label": "Beige"
+        }
+      ],
+      "default": "creme"
+    },
+    {
+      "type": "text",
+      "id": "bouton",
+      "label": "Bouton",
+      "default": "Voir tous les bijoux"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Grille de bijoux"
+    }
+  ]
+}
+{% endschema %}

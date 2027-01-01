@@ -1,0 +1,91 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+  assign cache = false
+  if c.cacher contains k
+    assign cache = true
+  endif
+-%}
+{%- unless cache -%}
+<section class="at-hero" data-s="{{ k }}">
+  <div class="at-hero__p">
+    <div class="at-hero__m">{%- render 'att-img', c: c, k: k, s: st, n: 'photo', alt: st.alt, t: '100vw', w: 1008, h: 1792, tot: true -%}</div>
+    <div class="at-hero__l">{%- render 'att-img', c: c, k: k, s: st, n: 'photo_large', alt: st.alt, t: '60vw', w: 1792, h: 1008, l: 1600 -%}</div>
+  </div>
+  <div class="at-hero__x">
+    <h1 data-e="{{ k }}_titre">{% render 'att-t', c: c, k: k, s: st, n: 'titre' %}</h1>
+    <p data-e="{{ k }}_texte">{% render 'att-t', c: c, k: k, s: st, n: 'texte' %}</p>
+    <a class="at-b" href="{{ st.lien }}"><span data-e="{{ k }}_bouton">{% render 'att-t', c: c, k: k, s: st, n: 'bouton' %}</span>{% render 'att-icone', i: 'fleche' %}</a>
+    <ul>
+      <li>{% render 'att-icone', i: 'coeur' %}<b data-e="{{ k }}_point1">{% render 'att-t', c: c, k: k, s: st, n: 'point1' %}</b></li>
+      <li>{% render 'att-icone', i: 'check' %}<b data-e="{{ k }}_point2">{% render 'att-t', c: c, k: k, s: st, n: 'point2' %}</b></li>
+    </ul>
+  </div>
+</section>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Grande photo d’accueil",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "photo",
+      "label": "Photo sur téléphone"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo_large",
+      "label": "Photo sur ordinateur"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Description de la photo",
+      "default": "Bracelet en corde grise et maillons dorés gravés, porté au poignet"
+    },
+    {
+      "type": "textarea",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Le bracelet qui dit « nous » à son poignet"
+    },
+    {
+      "type": "textarea",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Deux prénoms gravés sur deux maillons reliés, sur une corde réglable pour tous les poignets. Tu vois ta gravure avant de payer."
+    },
+    {
+      "type": "text",
+      "id": "bouton",
+      "label": "Bouton",
+      "default": "Voir le bracelet gravé"
+    },
+    {
+      "type": "url",
+      "id": "lien",
+      "label": "Lien du bouton"
+    },
+    {
+      "type": "text",
+      "id": "point1",
+      "label": "Point 1",
+      "default": "Deux prénoms gravés"
+    },
+    {
+      "type": "text",
+      "id": "point2",
+      "label": "Point 2",
+      "default": "Rendu vérifié avant paiement"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Grande photo d’accueil"
+    }
+  ]
+}
+{% endschema %}

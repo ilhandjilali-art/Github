@@ -1,0 +1,70 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+  assign cache = false
+  if c.cacher contains k
+    assign cache = true
+  endif
+-%}
+{%- unless cache -%}
+<section class="at-cp at-cp--{{ st.format }}" data-s="{{ k }}">
+  <div class="at-cp__c">
+    {%- render 'att-img', c: c, k: k, s: st, n: 'photo', alt: st.alt, t: '(min-width:900px) 1160px, 92vw', l: 1100 -%}
+    <div><p class="at-eti" data-e="{{ k }}_etiquette">{% render 'att-t', c: c, k: k, s: st, n: 'etiquette' %}</p>
+    <h2 data-e="{{ k }}_titre">{% render 'att-t', c: c, k: k, s: st, n: 'titre' %}</h2></div>
+  </div>
+</section>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Photo avec titre",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "photo",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Description de la photo"
+    },
+    {
+      "type": "select",
+      "id": "format",
+      "label": "Format",
+      "options": [
+        {
+          "value": "carre",
+          "label": "Carré"
+        },
+        {
+          "value": "large",
+          "label": "Large"
+        }
+      ],
+      "default": "carre"
+    },
+    {
+      "type": "text",
+      "id": "etiquette",
+      "label": "Étiquette",
+      "default": "Lui et elle"
+    },
+    {
+      "type": "textarea",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Au poignet dès le lendemain matin"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Photo avec titre"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,9 @@
+<article class="at-tx"><p class="at-sur">{{ article.published_at | date: '%d/%m/%Y' }}</p><h1 class="at-t1">{{ article.title | escape }}</h1>{%- if article.image -%}<img class="at-tx__i" src="{{ article.image | image_url: width: 1200 }}" alt="{{ article.image.alt | escape }}" width="1200" height="800">{%- endif -%}<div class="at-tx__c">{{ article.content }}</div><p><a href="{{ blog.url }}">Retour au journal</a></p></article>
+
+{% schema %}
+{
+  "name": "Article",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

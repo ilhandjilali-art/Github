@@ -1,0 +1,94 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+  assign cache = false
+  if c.cacher contains k
+    assign cache = true
+  endif
+-%}
+{%- unless cache -%}
+<section class="at-da" data-s="{{ k }}">
+  <div class="at-da__c">
+    <p class="at-da__mot" aria-hidden="true">ATTACHE</p>
+    <div class="at-da__p">{%- render 'att-img', c: c, k: k, s: st, n: 'photo', alt: st.alt, t: '(min-width:900px) 560px, 92vw', w: 1024, h: 1024 -%}</div>
+    <div class="at-da__x">
+      <p class="at-eti" data-e="{{ k }}_etiquette">{% render 'att-t', c: c, k: k, s: st, n: 'etiquette' %}</p>
+      <h2 class="at-t2" data-e="{{ k }}_titre">{% render 'att-t', c: c, k: k, s: st, n: 'titre' %}</h2>
+      <p data-e="{{ k }}_texte">{% render 'att-t', c: c, k: k, s: st, n: 'texte' %}</p>
+      <a class="at-b at-b--c" href="{{ st.lien }}"><span data-e="{{ k }}_bouton">{% render 'att-t', c: c, k: k, s: st, n: 'bouton' %}</span>{% render 'att-icone', i: 'fleche' %}</a>
+      <hr>
+      <ul>
+        <li>{% render 'att-icone', i: 'camion' %}<b data-e="{{ k }}_point1">{% render 'att-t', c: c, k: k, s: st, n: 'point1' %}</b></li>
+        <li>{% render 'att-icone', i: 'bouclier' %}<b data-e="{{ k }}_point2">{% render 'att-t', c: c, k: k, s: st, n: 'point2' %}</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Pour une date",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "photo",
+      "label": "Photo"
+    },
+    {
+      "type": "text",
+      "id": "alt",
+      "label": "Description de la photo",
+      "default": "Bracelet en corde noire et maillons dorés posé sur un cuir vert"
+    },
+    {
+      "type": "text",
+      "id": "etiquette",
+      "label": "Étiquette",
+      "default": "Pour la date qui approche"
+    },
+    {
+      "type": "textarea",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Offre-le pour *ta date*, sans attendre le dernier moment"
+    },
+    {
+      "type": "textarea",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Un anniversaire, une rencontre, un premier rendez-vous. Le bracelet est gravé après ta commande : compte 4 à 6 semaines avant de l’offrir."
+    },
+    {
+      "type": "text",
+      "id": "bouton",
+      "label": "Bouton",
+      "default": "Offrir le Bracelet Attache"
+    },
+    {
+      "type": "url",
+      "id": "lien",
+      "label": "Lien du bouton"
+    },
+    {
+      "type": "text",
+      "id": "point1",
+      "label": "Point 1",
+      "default": "Livraison suivie, offerte dès 32,90 €"
+    },
+    {
+      "type": "text",
+      "id": "point2",
+      "label": "Point 2",
+      "default": "Un défaut ? On remplace ou on rembourse"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pour une date"
+    }
+  ]
+}
+{% endschema %}

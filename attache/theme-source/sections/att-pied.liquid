@@ -1,0 +1,72 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+-%}
+<footer class="at-f" data-s="{{ k }}">
+  <div class="at-f__in">
+    <ul class="at-f__r">
+      {%- for i in (1..4) -%}
+        {%- liquid
+          assign nt = 'r' | append: i | append: '_titre'
+          assign nx = 'r' | append: i | append: '_texte'
+          case i
+            when 1
+              assign ic = 'camion'
+            when 2
+              assign ic = 'retour'
+            when 3
+              assign ic = 'cadenas'
+            else
+              assign ic = 'bulle'
+          endcase
+        -%}
+        <li>{% render 'att-icone', i: ic %}<div><b data-e="{{ k }}_{{ nt }}">{% render 'att-t', c: c, k: k, s: st, n: nt %}</b><span data-e="{{ k }}_{{ nx }}">{% render 'att-t', c: c, k: k, s: st, n: nx %}</span></div></li>
+      {%- endfor -%}
+    </ul>
+    <div class="at-f__g">
+      <div class="at-f__m">
+        {%- render 'att-img', c: c, k: k, s: st, n: 'logo', alt: settings.marque, t: '130px', l: 360, w: 800, h: 209 -%}
+        <p data-e="{{ k }}_phrase">{% render 'att-t', c: c, k: k, s: st, n: 'phrase' %}</p>
+      </div>
+      {%- for i in (1..3) -%}
+        {%- liquid
+          assign nt = 'c' | append: i | append: '_titre'
+          assign nm = 'c' | append: i | append: '_menu'
+          assign m = linklists[st[nm]]
+        -%}
+        <details class="at-f__c" open>
+          <summary><span data-e="{{ k }}_{{ nt }}">{% render 'att-t', c: c, k: k, s: st, n: nt %}</span><i aria-hidden="true"></i></summary>
+          <ul>{%- for l in m.links -%}<li><a href="{{ l.url }}">{{ l.title | escape }}</a></li>{%- endfor -%}</ul>
+        </details>
+      {%- endfor -%}
+    </div>
+    <p class="at-f__mot" aria-hidden="true">Attache</p>
+    <div class="at-f__b">
+      <small>© {{ 'now' | date: '%Y' }} {{ settings.marque | escape }} · Tous droits réservés</small>
+      {%- if shop.enabled_payment_types.size > 0 -%}
+      <ul class="at-f__p" aria-label="Moyens de paiement acceptés">{%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag }}</li>{%- endfor -%}</ul>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+===champs Pied de page Attache
+# Quatre repères
+r1_titre | text | Repère 1, titre | Livraison suivie
+r1_texte | textarea | Repère 1, texte | Offerte dès 32,90 € de panier, sinon 4,90 € en France.
+r2_titre | text | Repère 2, titre | Un défaut ?
+r2_texte | textarea | Repère 2, texte | On remplace ou on rembourse. Retour sous 14 jours sans gravure.
+r3_titre | text | Repère 3, titre | Paiement sécurisé
+r3_texte | textarea | Repère 3, texte | Tes données de carte ne passent jamais par nous.
+r4_titre | text | Repère 4, titre | Tu nous écris, on répond
+r4_texte | textarea | Repère 4, texte | Réponse sous 2 jours ouvrés à tes questions.
+# Marque
+logo | image_picker | Logo clair
+phrase | textarea | Phrase | Des bijoux à deux prénoms, que tu offres et que l’autre garde au poignet tous les jours.
+# Colonnes
+c1_titre | text | Colonne 1, titre | Boutique
+c1_menu | link_list | Colonne 1, menu
+c2_titre | text | Colonne 2, titre | Aide
+c2_menu | link_list | Colonne 2, menu
+c3_titre | text | Colonne 3, titre | La marque
+c3_menu | link_list | Colonne 3, menu

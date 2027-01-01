@@ -1,0 +1,18 @@
+{
+  "current": {
+    "marque": "Attache",
+    "logo": "shopify://shop_images/5904d0b8-7730-4536-afb7-be0a49a010f1-logo_1798818046989_062ad8.png",
+    "favicon": "shopify://shop_images/b0caeb56-58ef-4078-a29a-ad0ee1448546-favicon_1798818046989_062ad8.png",
+    "couleur_fond": "#f9f6ef",
+    "couleur_beige": "#ede4d5",
+    "couleur_vert": "#163925",
+    "couleur_bouton": "#18211a",
+    "couleur_nuit": "#18211a",
+    "couleur_accent": "#7a5a1e",
+    "police_titre": "playfair_display_n5",
+    "police_texte": "jost_n4"
+  },
+  "presets": {
+    "Attache": {}
+  }
+}

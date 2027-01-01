@@ -1,0 +1,57 @@
+{%- liquid
+  assign seuil = 3290
+  assign reste = seuil | minus: cart.total_price
+-%}
+{%- if cart.item_count == 0 -%}
+  <div class="at-pa__vide">
+    {% render 'att-icone', i: 'sac' %}
+    <p>Ton panier est vide.</p>
+    <a class="at-b" href="{{ collections['cadeaux'].url | default: routes.all_products_collection_url }}">Voir les bijoux{% render 'att-icone', i: 'fleche' %}</a>
+  </div>
+{%- else -%}
+  <div class="at-pa__s">
+    {%- if reste > 0 -%}
+      <p>Plus que <b>{% render 'att-prix', n: reste %}</b> pour la livraison offerte.</p>
+    {%- else -%}
+      <p><b>Livraison offerte</b> sur cette commande.</p>
+    {%- endif -%}
+    {%- assign pc = cart.total_price | times: 100 | divided_by: seuil | at_most: 100 -%}
+    <i aria-hidden="true"><em style="width:{{ pc }}%"></em></i>
+  </div>
+  <ul class="at-pa__l">
+    {%- for l in cart.items -%}
+      <li data-ligne="{{ l.key }}">
+        <a class="at-pa__i" href="{{ l.url }}" tabindex="-1" aria-hidden="true">{%- if l.image -%}<img src="{{ l.image | image_url: width: 240 }}" alt="" width="240" height="240" loading="lazy">{%- endif -%}</a>
+        <div class="at-pa__x">
+          <a class="at-pa__n" href="{{ l.url }}">{{ l.product.title | escape }}</a>
+          {%- unless l.product.has_only_default_variant -%}<span>{{ l.variant.title | escape }}</span>{%- endunless -%}
+          {%- for pr in l.properties -%}
+            {%- assign p1 = pr.first | slice: 0, 1 -%}
+            {%- if p1 != '_' and pr.last != blank -%}
+              <span>{{ pr.first | escape }} : {% if pr.last contains '/uploads/' %}photo bien reçue{% else %}<b>{{ pr.last | escape }}</b>{% endif %}</span>
+            {%- endif -%}
+          {%- endfor -%}
+          <div class="at-pa__q" role="group" aria-label="Quantité de {{ l.product.title | escape }}">
+            {%- assign mo = l.quantity | minus: 1 -%}{%- assign pl = l.quantity | plus: 1 -%}
+            <a href="{{ routes.cart_change_url }}?id={{ l.key }}&amp;quantity={{ mo }}" data-qte="{{ mo }}" role="button" aria-label="Retirer un">{% render 'att-icone', i: 'moins' %}</a>
+            <span aria-live="polite">{{ l.quantity }}</span>
+            <a href="{{ routes.cart_change_url }}?id={{ l.key }}&amp;quantity={{ pl }}" data-qte="{{ pl }}" role="button" aria-label="Ajouter un">{% render 'att-icone', i: 'plus' %}</a>
+          </div>
+        </div>
+        <div class="at-pa__p">
+          <b>{% render 'att-prix', n: l.final_line_price %}</b>
+          {%- if l.final_line_price < l.original_line_price -%}<s>{% render 'att-prix', n: l.original_line_price %}</s>{%- endif -%}
+          <a href="{{ routes.cart_change_url }}?id={{ l.key }}&amp;quantity=0" data-qte="0" role="button" aria-label="Supprimer {{ l.product.title | escape }}">{% render 'att-icone', i: 'corbeille' %}</a>
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+  <div class="at-pa__b">
+    <p class="at-pa__e" data-erreur role="alert" hidden></p>
+    {%- assign rem = cart.original_total_price | minus: cart.total_price -%}
+    {%- if rem > 0 -%}<div class="at-pa__t"><span>Remise duo</span><span>−{% render 'att-prix', n: rem %}</span></div>{%- endif -%}
+    <div class="at-pa__t at-pa__t--g"><span>Total</span><b>{% render 'att-prix', n: cart.total_price %}</b></div>
+    <small>Livraison et code promo à l’étape suivante. Relis bien ta gravure avant de payer.</small>
+    <form action="{{ routes.cart_url }}" method="post"><button class="at-b at-b--l" type="submit" name="checkout">Passer au paiement{% render 'att-icone', i: 'fleche' %}</button></form>
+  </div>
+{%- endif -%}

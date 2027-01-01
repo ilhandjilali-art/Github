@@ -1,0 +1,67 @@
+{
+  "sections": {
+    "hero": {
+      "type": "att-hero",
+      "settings": {
+        "photo": "shopify://shop_images/0ad6b658-ac73-450d-baeb-3de7c61e739c-section_1798818070247_d010e7.png",
+        "photo_large": "shopify://shop_images/a7e597cc-95c2-42d2-b48f-6ba9c174118f-section_1798818064653_3dc68c.png",
+        "lien": "shopify://products/bracelet-de-couple-grave"
+      }
+    },
+    "bloc": {
+      "type": "att-produit",
+      "settings": {
+        "produit": "bracelet-de-couple-grave"
+      }
+    },
+    "lignes": {
+      "type": "att-lignes",
+      "settings": {
+        "photo": "shopify://shop_images/f080f383-663b-4101-b11f-99e73b33960c-section_1798818064653_709817.png",
+        "alt": "Bracelet en corde verte et maillons dorés posé sur une pierre claire"
+      }
+    },
+    "quotidien": {
+      "type": "att-carrousel",
+      "settings": {
+        "p1_photo": "shopify://shop_images/76f98c8a-f031-4d2a-bc14-6754639282af-section_1798818064653_70f0a2.png",
+        "p2_photo": "shopify://shop_images/86b3b4bc-5f6c-49df-af05-f59edecc100f-section_1798818064653_b584b8.png",
+        "p3_photo": "shopify://shop_images/761c88a8-2618-4fa8-82a5-7830d303aafe-section_1798818064653_7e05ca.png",
+        "p4_photo": "shopify://shop_images/75289cf1-5e79-4fc9-9474-35ec649bb997-section_1798818064653_8aab38.png",
+        "p5_photo": "shopify://shop_images/ef8dd20c-0dfd-4931-aa46-8dfe72671ce2-section_1798818064653_d4a0f2.png",
+        "lien": "shopify://products/bracelet-de-couple-grave"
+      }
+    },
+    "gravure": {
+      "type": "att-verif",
+      "settings": {
+        "photo": "shopify://shop_images/53e00f35-bfd7-45bb-9b68-a22ca79b6783-section_1798818064653_c9e631.png",
+        "lien": "shopify://products/bracelet-de-couple-grave"
+      }
+    },
+    "autres": {
+      "type": "att-grille",
+      "settings": {
+        "collection": "cadeaux",
+        "nombre": 8,
+        "fond": "beige"
+      }
+    },
+    "date": {
+      "type": "att-date",
+      "settings": {
+        "photo": "shopify://shop_images/63c1b0ce-59f6-48ec-865b-7f22b8eb624c-section_1798818064653_9d02c7.png",
+        "lien": "shopify://products/bracelet-de-couple-grave"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "bloc",
+    "lignes",
+    "quotidien",
+    "gravure",
+    "autres",
+    "date"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "recherche": {
+      "type": "att-recherche",
+      "settings": {}
+    }
+  },
+  "order": [
+    "recherche"
+  ]
+}

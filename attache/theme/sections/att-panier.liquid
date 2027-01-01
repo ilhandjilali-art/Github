@@ -1,0 +1,12 @@
+<section class="at-pp">
+  <h1 class="at-t1">Ton panier</h1>
+  <div class="at-pa" data-panier data-nombre="{{ cart.item_count }}">{% render 'att-panier' %}</div>
+</section>
+
+{% schema %}
+{
+  "name": "Panier",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

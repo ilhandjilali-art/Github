@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "fiche": {
+      "type": "att-produit",
+      "settings": {}
+    },
+    "voisins": {
+      "type": "att-grille",
+      "settings": {
+        "titre": "À offrir *avec*",
+        "texte": "Des bijoux du même esprit, à porter à deux ou à garder pour soi.",
+        "collection": "cadeaux",
+        "nombre": 4,
+        "sauf": "",
+        "fond": "beige"
+      }
+    },
+    "aide": {
+      "type": "att-question",
+      "settings": {
+        "photo": "shopify://shop_images/47cdd10d-e9a0-4fde-a3e6-dd5aa07416c6-section_1798818064653_798149.png",
+        "lien": "shopify://pages/contact"
+      }
+    },
+    "faq2": {
+      "type": "att-faq",
+      "settings": {
+        "titre": "Avant de commander",
+        "q1_question": "Quand est-ce que je le reçois ?",
+        "q1_reponse": "Les dates prévues pour ce bijou sont affichées sous le bouton d’achat. Un bijou gravé demande plus de temps, parce qu’il est fait après ta commande. Tu reçois un numéro de suivi dès qu’il part.",
+        "q2_question": "Je peux le renvoyer ?",
+        "q2_reponse": "Sans gravure ni prénom : oui, sous 14 jours après la réception. Un bijou fait à ton nom ne peut pas être repris, sauf défaut ou erreur de notre part : on le remplace ou on te rembourse.",
+        "q3_question": "Combien coûte la livraison ?",
+        "q3_reponse": "4,90 € en France, offerte dès 32,90 € de panier. Le colis est suivi jusqu’à ta boîte aux lettres.",
+        "q4_question": "Et si je me trompe dans le prénom ?",
+        "q4_reponse": "Écris-nous tout de suite avec ton numéro de commande. Tant que la gravure n’a pas commencé, on corrige sans frais.",
+        "q5_question": "Comment l’entretenir ?",
+        "q5_reponse": "Retire-le pour la douche, la mer et le sport, puis essuie-le avec un chiffon doux. Évite le parfum directement dessus.",
+        "q6_question": "",
+        "q6_reponse": ""
+      }
+    }
+  },
+  "order": [
+    "fiche",
+    "voisins",
+    "aide",
+    "faq2"
+  ]
+}

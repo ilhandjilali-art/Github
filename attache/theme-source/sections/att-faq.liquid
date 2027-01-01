@@ -1,0 +1,39 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+  assign cache = false
+  if c.cacher contains k
+    assign cache = true
+  endif
+-%}
+{%- unless cache -%}
+<section class="at-fq" data-s="{{ k }}">
+  <h2 class="at-t2" data-e="{{ k }}_titre">{% render 'att-t', c: c, k: k, s: st, n: 'titre' %}</h2>
+  <div class="at-fq__l">
+    {%- for i in (1..6) -%}
+      {%- liquid
+        assign nt = 'q' | append: i | append: '_question'
+        assign nx = 'q' | append: i | append: '_reponse'
+      -%}
+      {%- if st[nt] != blank -%}
+      <details{% if forloop.first %} open{% endif %}><summary><span data-e="{{ k }}_{{ nt }}">{% render 'att-t', c: c, k: k, s: st, n: nt %}</span><i aria-hidden="true"></i></summary><p data-e="{{ k }}_{{ nx }}">{% render 'att-t', c: c, k: k, s: st, n: nx %}</p></details>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+{%- endunless -%}
+===champs Questions et réponses
+titre | textarea | Titre | Tes questions, avant de l’offrir
+q1_question | text | Question 1 | Est-ce que la gravure sera fidèle à ce que j’écris ?
+q1_reponse | textarea | Réponse 1 | Oui. On transmet tes prénoms lettre par lettre, en majuscules, comme dans l’aperçu. Relis-les bien : une fois gravés, on ne peut plus les changer.
+q2_question | text | Question 2 | Quand est-ce que je le reçois ?
+q2_reponse | textarea | Réponse 2 | Compte 4 à 6 semaines. Le bracelet est gravé après ta commande, puis expédié avec un numéro de suivi. Les dates prévues sont affichées sous le bouton d’achat.
+q3_question | text | Question 3 | Il ira à quel poignet ?
+q3_reponse | textarea | Réponse 3 | À presque tous. La corde coulisse entre les deux nœuds et se règle jusqu’à 24 cm de tour.
+q4_question | text | Question 4 | Je peux le renvoyer ?
+q4_reponse | textarea | Réponse 4 | Un bijou gravé à ton nom ne peut pas être repris, sauf défaut ou erreur de notre part : dans ce cas on le remplace ou on te rembourse. Les bijoux sans gravure se renvoient sous 14 jours.
+q5_question | text | Question 5 | Combien coûte la paire ?
+q5_reponse | textarea | Réponse 5 | {duo} au lieu de {barre}, soit {eco} de moins que deux bracelets achetés seuls. La livraison est offerte.
+q6_question | text | Question 6
+q6_reponse | textarea | Réponse 6

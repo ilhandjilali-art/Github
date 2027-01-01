@@ -1,0 +1,16 @@
+{%- comment -%} Photo modifiable : adresse enregistrée depuis l'interface, sinon photo choisie dans la section. {%- endcomment -%}
+{%- liquid
+  assign cle = k | append: '_' | append: n
+  assign u = c[cle]
+  if u == blank and s[n] != blank
+    assign u = s[n] | image_url: width: 2000
+    assign u = u | split: '&width=' | first | split: '?width=' | first
+  endif
+  assign sep = '?'
+  if u contains '?'
+    assign sep = '&'
+  endif
+-%}
+{%- if u != blank -%}
+<img src="{{ u }}{{ sep }}width={{ l | default: 900 }}" srcset="{{ u }}{{ sep }}width=360 360w, {{ u }}{{ sep }}width=540 540w, {{ u }}{{ sep }}width=800 800w, {{ u }}{{ sep }}width=1100 1100w, {{ u }}{{ sep }}width=1600 1600w" sizes="{{ t | default: '100vw' }}" alt="{{ alt | escape }}" width="{{ w | default: 1024 }}" height="{{ h | default: 1280 }}" {% if tot %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async" data-e="{{ cle }}" data-photo{% if cl %} class="{{ cl }}"{% endif %}>
+{%- endif -%}

@@ -1,0 +1,43 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+  assign cache = false
+  if c.cacher contains k
+    assign cache = true
+  endif
+-%}
+{%- unless cache -%}
+<section class="at-ve" data-s="{{ k }}">
+  <div class="at-ve__in">
+    <div class="at-ve__g">
+      <h2 class="at-t2 at-t2--g" data-e="{{ k }}_titre">{% render 'att-t', c: c, k: k, s: st, n: 'titre' %}</h2>
+      <div class="at-ve__p" data-app>{%- render 'att-img', c: c, k: k, s: st, n: 'photo', alt: st.alt, t: '(min-width:900px) 520px, 100vw' -%}</div>
+      <p class="at-ve__n">{% render 'att-icone', i: 'bouclier' %}<span data-e="{{ k }}_note">{% render 'att-t', c: c, k: k, s: st, n: 'note' %}</span></p>
+      <a class="at-b" href="{{ st.lien }}"><span data-e="{{ k }}_bouton">{% render 'att-t', c: c, k: k, s: st, n: 'bouton' %}</span></a>
+    </div>
+    <div class="at-ve__q">
+      {%- for i in (1..3) -%}
+        {%- liquid
+          assign nt = 'q' | append: i | append: '_question'
+          assign nx = 'q' | append: i | append: '_reponse'
+        -%}
+        {%- if st[nt] != blank -%}<div><h3 data-e="{{ k }}_{{ nt }}">{% render 'att-t', c: c, k: k, s: st, n: nt %}</h3><p data-e="{{ k }}_{{ nx }}">{% render 'att-t', c: c, k: k, s: st, n: nx %}</p></div>{%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endunless -%}
+===champs Gravure vérifiée
+titre | textarea | Titre | Oui, tu vérifies ta gravure avant de payer
+photo | image_picker | Photo
+alt | text | Description de la photo | Les deux maillons dorés gravés, vus de près entre deux doigts
+note | textarea | Petite note | Une lettre fausse ou un défaut ? On refait le bracelet ou on te rembourse.
+bouton | text | Bouton | Commander ton bracelet gravé
+lien | url | Lien du bouton
+q1_question | text | Question 1 | La gravure sera-t-elle fidèle à ce que j’écris ?
+q1_reponse | textarea | Réponse 1 | Tes deux prénoms sont gravés en majuscules, lettre par lettre, comme tu les écris. Tu vois le rendu sur la photo avant de payer.
+q2_question | text | Question 2 | Et si ça ne va pas à son poignet ?
+q2_reponse | textarea | Réponse 2 | Pas besoin de mesurer. La corde coulisse et se règle jusqu’à 24 cm de tour, pour un homme comme pour une femme.
+q3_question | text | Question 3 | Combien coûte la paire, vraiment ?
+q3_reponse | textarea | Réponse 3 | Un bracelet seul coûte {prix}. Le Duo Attache, deux bracelets assortis, revient à {duo} au lieu de {barre}. Tu économises {eco} et la livraison est offerte.

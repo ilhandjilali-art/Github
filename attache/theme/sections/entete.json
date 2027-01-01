@@ -1,0 +1,21 @@
+{
+  "name": "En-tête",
+  "type": "header",
+  "sections": {
+    "entete": {
+      "type": "att-entete",
+      "settings": {
+        "a1_lien": "",
+        "a2_lien": "",
+        "a3_lien": "shopify://products/bracelet-de-couple-grave",
+        "logo": "shopify://shop_images/5904d0b8-7730-4536-afb7-be0a49a010f1-logo_1798818046989_062ad8.png",
+        "menu": "main-menu",
+        "carte_photo": "shopify://shop_images/e99ccb56-e652-431a-88f8-115a94cf1d0b-ova-link-S48b256e7030e4322a05082792795aaa1J-4f0cfc966878.webp",
+        "carte_lien": "shopify://products/bracelet-de-couple-grave"
+      }
+    }
+  },
+  "order": [
+    "entete"
+  ]
+}

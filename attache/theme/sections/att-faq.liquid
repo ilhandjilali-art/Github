@@ -1,0 +1,115 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+  assign cache = false
+  if c.cacher contains k
+    assign cache = true
+  endif
+-%}
+{%- unless cache -%}
+<section class="at-fq" data-s="{{ k }}">
+  <h2 class="at-t2" data-e="{{ k }}_titre">{% render 'att-t', c: c, k: k, s: st, n: 'titre' %}</h2>
+  <div class="at-fq__l">
+    {%- for i in (1..6) -%}
+      {%- liquid
+        assign nt = 'q' | append: i | append: '_question'
+        assign nx = 'q' | append: i | append: '_reponse'
+      -%}
+      {%- if st[nt] != blank -%}
+      <details{% if forloop.first %} open{% endif %}><summary><span data-e="{{ k }}_{{ nt }}">{% render 'att-t', c: c, k: k, s: st, n: nt %}</span><i aria-hidden="true"></i></summary><p data-e="{{ k }}_{{ nx }}">{% render 'att-t', c: c, k: k, s: st, n: nx %}</p></details>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Questions et réponses",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "titre",
+      "label": "Titre",
+      "default": "Tes questions, avant de l’offrir"
+    },
+    {
+      "type": "text",
+      "id": "q1_question",
+      "label": "Question 1",
+      "default": "Est-ce que la gravure sera fidèle à ce que j’écris ?"
+    },
+    {
+      "type": "textarea",
+      "id": "q1_reponse",
+      "label": "Réponse 1",
+      "default": "Oui. On transmet tes prénoms lettre par lettre, en majuscules, comme dans l’aperçu. Relis-les bien : une fois gravés, on ne peut plus les changer."
+    },
+    {
+      "type": "text",
+      "id": "q2_question",
+      "label": "Question 2",
+      "default": "Quand est-ce que je le reçois ?"
+    },
+    {
+      "type": "textarea",
+      "id": "q2_reponse",
+      "label": "Réponse 2",
+      "default": "Compte 4 à 6 semaines. Le bracelet est gravé après ta commande, puis expédié avec un numéro de suivi. Les dates prévues sont affichées sous le bouton d’achat."
+    },
+    {
+      "type": "text",
+      "id": "q3_question",
+      "label": "Question 3",
+      "default": "Il ira à quel poignet ?"
+    },
+    {
+      "type": "textarea",
+      "id": "q3_reponse",
+      "label": "Réponse 3",
+      "default": "À presque tous. La corde coulisse entre les deux nœuds et se règle jusqu’à 24 cm de tour."
+    },
+    {
+      "type": "text",
+      "id": "q4_question",
+      "label": "Question 4",
+      "default": "Je peux le renvoyer ?"
+    },
+    {
+      "type": "textarea",
+      "id": "q4_reponse",
+      "label": "Réponse 4",
+      "default": "Un bijou gravé à ton nom ne peut pas être repris, sauf défaut ou erreur de notre part : dans ce cas on le remplace ou on te rembourse. Les bijoux sans gravure se renvoient sous 14 jours."
+    },
+    {
+      "type": "text",
+      "id": "q5_question",
+      "label": "Question 5",
+      "default": "Combien coûte la paire ?"
+    },
+    {
+      "type": "textarea",
+      "id": "q5_reponse",
+      "label": "Réponse 5",
+      "default": "{duo} au lieu de {barre}, soit {eco} de moins que deux bracelets achetés seuls. La livraison est offerte."
+    },
+    {
+      "type": "text",
+      "id": "q6_question",
+      "label": "Question 6"
+    },
+    {
+      "type": "textarea",
+      "id": "q6_reponse",
+      "label": "Réponse 6"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Questions et réponses"
+    }
+  ]
+}
+{% endschema %}

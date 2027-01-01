@@ -1,0 +1,49 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+-%}
+<section class="at-tx at-co" data-s="{{ k }}">
+  <p class="at-sur" data-e="{{ k }}_surtitre">{% render 'att-t', c: c, k: k, s: st, n: 'surtitre' %}</p>
+  <h1 class="at-t1">{{ page.title | default: 'Contact' | escape }}</h1>
+  <p data-e="{{ k }}_texte">{% render 'att-t', c: c, k: k, s: st, n: 'texte' %}</p>
+  <p data-e="{{ k }}_delai">{% render 'att-t', c: c, k: k, s: st, n: 'delai' %}</p>
+  <div class="at-co__f">
+    {%- form 'contact', id: 'contact' -%}
+      {%- if form.posted_successfully? -%}<p class="at-ok" role="status">Merci, ton message est bien parti. On te répond sous 2 jours ouvrés.</p>{%- endif -%}
+      {%- if form.errors -%}<p class="at-nok" role="alert">Vérifie ton adresse e-mail et ton message, puis renvoie.</p>{%- endif -%}
+      <label class="at-in"><input type="text" name="contact[name]" autocomplete="name" placeholder=" " value="{{ form.name | escape }}"><span>Nom</span></label>
+      <label class="at-in"><input type="email" name="contact[email]" autocomplete="email" required placeholder=" " value="{{ form.email | escape }}"><span>E-mail *</span></label>
+      <label class="at-in"><input type="text" name="contact[Commande]" autocomplete="off" placeholder=" "><span>Numéro de commande</span></label>
+      <label class="at-in"><textarea name="contact[body]" rows="5" required placeholder=" ">{{ form.body | escape }}</textarea><span>Ton message *</span></label>
+      <button class="at-b at-b--l" type="submit">Envoyer</button>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "surtitre",
+      "label": "Petit titre",
+      "default": "Attache à ton écoute"
+    },
+    {
+      "type": "textarea",
+      "id": "texte",
+      "label": "Texte",
+      "default": "Une question sur une gravure, un colis ou un retour ? Écris-nous avec le formulaire. Pour une commande, ajoute son numéro (il commence par #) : on ira plus vite."
+    },
+    {
+      "type": "text",
+      "id": "delai",
+      "label": "Délai de réponse",
+      "default": "On répond sous 2 jours ouvrés."
+    }
+  ]
+}
+{% endschema %}

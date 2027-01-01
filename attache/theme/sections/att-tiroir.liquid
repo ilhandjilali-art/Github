@@ -1,0 +1,12 @@
+<div class="at-pa" data-panier data-nombre="{{ cart.item_count }}">
+  <div class="at-pa__h"><h2>Ton panier</h2><button type="button" class="at-h__b" data-ferme aria-label="Fermer le panier">{% render 'att-icone', i: 'x' %}</button></div>
+  {% render 'att-panier' %}
+</div>
+
+{% schema %}
+{
+  "name": "Panier en tiroir",
+  "tag": "div",
+  "settings": []
+}
+{% endschema %}

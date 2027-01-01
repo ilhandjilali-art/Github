@@ -1,0 +1,94 @@
+{%- liquid
+  assign c = shop.metafields.attache.contenu.value
+  assign k = section.id | split: '__' | last
+  assign st = section.settings
+  assign menu = linklists[st.menu]
+  assign accueil = false
+  if request.page_type == 'index'
+    assign accueil = true
+  endif
+-%}
+<div class="at-an" data-annonces data-s="{{ k }}" role="region" aria-label="Annonces">
+  <button type="button" class="at-an__f" data-pas="-1" aria-label="Annonce précédente">{% render 'att-icone', i: 'gauche' %}</button>
+  <div class="at-an__l" aria-live="off">
+    {%- for i in (1..3) -%}
+      {%- liquid
+        assign nf = 'a' | append: i | append: '_fort'
+        assign nt = 'a' | append: i | append: '_texte'
+        assign nl = 'a' | append: i | append: '_lien'
+        assign ic = 'check'
+        if i == 2
+          assign ic = 'bouclier'
+        elsif i == 3
+          assign ic = 'cadeau'
+        endif
+      -%}
+      {%- if st[nf] != blank -%}
+      <div class="at-an__d{% if forloop.first %} est-vu{% endif %}" data-diapo{% unless forloop.first %} aria-hidden="true"{% endunless %}>
+        {%- render 'att-icone', i: ic -%}
+        {%- if st[nl] != blank -%}<a href="{{ st[nl] }}?lot=2">{%- else -%}<span>{%- endif -%}
+          <b data-e="{{ k }}_{{ nf }}">{% render 'att-t', c: c, k: k, s: st, n: nf %}</b> <span data-e="{{ k }}_{{ nt }}">{% render 'att-t', c: c, k: k, s: st, n: nt %}</span>
+        {%- if st[nl] != blank -%}</a>{%- else -%}</span>{%- endif -%}
+      </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <button type="button" class="at-an__f" data-pas="1" aria-label="Annonce suivante">{% render 'att-icone', i: 'droite' %}</button>
+</div>
+<header class="at-h{% if accueil %} at-h--photo{% endif %}" data-entete>
+  <div class="at-h__in">
+    <button type="button" class="at-h__b at-h__menu" data-ouvre="menu" aria-haspopup="dialog" aria-label="Ouvrir le menu">{% render 'att-icone', i: 'menu' %}</button>
+    <nav class="at-h__nav" aria-label="Menu principal">
+      {%- for l in menu.links -%}<a href="{{ l.url }}"{% if l.active %} aria-current="page"{% endif %}>{{ l.title | escape }}</a>{%- endfor -%}
+    </nav>
+    <a class="at-h__logo" href="{{ routes.root_url }}" aria-label="{{ settings.marque | escape }}, accueil">
+      {%- render 'att-img', c: c, k: k, s: st, n: 'logo', alt: settings.marque, t: '180px', l: 360, w: 1200, h: 314, tot: true -%}
+    </a>
+    <div class="at-h__d">
+      <a class="at-h__b at-h__loupe" href="{{ routes.search_url }}" aria-label="Rechercher">{% render 'att-icone', i: 'loupe' %}</a>
+      {%- if shop.customer_accounts_enabled -%}<a class="at-h__b" href="{{ routes.account_url }}" aria-label="Mon compte">{% render 'att-icone', i: 'compte' %}</a>{%- endif -%}
+      <a class="at-h__b" href="{{ routes.cart_url }}" data-ouvre="panier" aria-haspopup="dialog" aria-label="Panier">{% render 'att-icone', i: 'sac' %}<span class="at-h__n" data-nb{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span></a>
+    </div>
+  </div>
+</header>
+<dialog class="at-menu" id="menu" aria-label="Menu">
+  <div class="at-menu__t">
+    <a href="{{ routes.root_url }}" class="at-menu__logo" aria-label="{{ settings.marque | escape }}, accueil">{%- render 'att-img', c: c, k: k, s: st, n: 'logo', alt: settings.marque, t: '150px', l: 360, w: 1200, h: 314 -%}</a>
+    <button type="button" class="at-h__b" data-ferme aria-label="Fermer le menu">{% render 'att-icone', i: 'x' %}</button>
+  </div>
+  <form class="at-menu__r" action="{{ routes.search_url }}" method="get" role="search">
+    {% render 'att-icone', i: 'loupe' %}
+    <label class="sr" for="menu-q">Rechercher un produit</label>
+    <input id="menu-q" type="search" name="q" placeholder="Rechercher un produit…" autocomplete="off">
+    <input type="hidden" name="type" value="product">
+  </form>
+  <a class="at-menu__c" href="{{ st.carte_lien }}">
+    {%- render 'att-img', c: c, k: k, s: st, n: 'carte_photo', alt: '', t: '80px', l: 240, w: 400, h: 400 -%}
+    <span><b data-e="{{ k }}_carte_titre">{% render 'att-t', c: c, k: k, s: st, n: 'carte_titre' %}</b><small data-e="{{ k }}_carte_texte">{% render 'att-t', c: c, k: k, s: st, n: 'carte_texte' %}</small></span>
+    {% render 'att-icone', i: 'fleche' %}
+  </a>
+  <nav aria-label="Menu">
+    <ul>
+      {%- for l in menu.links -%}<li><a href="{{ l.url }}"{% if l.active %} aria-current="page"{% endif %}>{{ l.title | escape }}{% render 'att-icone', i: 'fleche' %}</a></li>{%- endfor -%}
+    </ul>
+  </nav>
+</dialog>
+===champs En-tête Attache
+# Annonces du haut
+a1_fort | text | Annonce 1, mots en gras | Gravure vérifiée
+a1_texte | text | Annonce 1, suite | avant paiement
+a1_lien | url | Annonce 1, lien
+a2_fort | text | Annonce 2, mots en gras | Un défaut ?
+a2_texte | text | Annonce 2, suite | On remplace ou on rembourse
+a2_lien | url | Annonce 2, lien
+a3_fort | text | Annonce 3, mots en gras | Le Duo Attache à {duo}
+a3_texte | text | Annonce 3, suite | au lieu de {barre} · livraison offerte
+a3_lien | url | Annonce 3, lien
+# Logo et menu
+logo | image_picker | Logo
+menu | link_list | Menu | main-menu
+# Carte dans le menu
+carte_photo | image_picker | Photo
+carte_titre | text | Titre | Le bracelet
+carte_texte | textarea | Texte | Deux prénoms gravés sur deux maillons reliés, avec une corde réglable.
+carte_lien | url | Lien

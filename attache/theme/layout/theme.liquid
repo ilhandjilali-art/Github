@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="sans-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="{{ shop.metafields.attache.contenu.value.couleur_vert | default: settings.couleur_vert }}">
+  {%- if settings.favicon != blank -%}<link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 96, height: 96 }}"><link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">{%- endif -%}
+  {%- unless settings.police_titre.system? -%}<link rel="preload" as="font" type="font/woff2" href="{{ settings.police_titre | font_url }}" crossorigin><link rel="preload" as="font" type="font/woff2" href="{{ settings.police_texte | font_url }}" crossorigin>{%- endunless -%}
+  {% render 'att-tete', page_title: page_title, page_description: page_description, page_image: page_image, canonical_url: canonical_url, current_page: current_page %}
+  {% render 'att-style' %}
+  {{ 'att.css' | asset_url | stylesheet_tag: preload: true }}
+  <script>window.ATT=Object.assign(window.ATT||{},{ajout:{{ routes.cart_add_url | json }},change:{{ routes.cart_change_url | json }}})</script>
+  <script src="{{ 'att.js' | asset_url }}" defer></script>
+  {{ content_for_header }}
+</head>
+<body class="at-{{ request.page_type | handle }}">
+  <a class="at-saut" href="#contenu">Aller au contenu</a>
+  {% sections 'entete' %}
+  <main id="contenu" tabindex="-1">{{ content_for_layout }}</main>
+  {% sections 'pied' %}
+  <dialog class="at-tir" id="panier" aria-label="Panier">{% section 'att-tiroir' %}</dialog>
+  <button type="button" class="at-haut" data-haut aria-label="Revenir en haut">{% render 'att-icone', i: 'haut' %}</button>
+</body>
+</html>

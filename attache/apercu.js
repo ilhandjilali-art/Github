@@ -1,0 +1,16 @@
+const fs=require('fs'),p=require('path');const S=__dirname+'/site';fs.mkdirSync(S,{recursive:true});
+const R=require('./rendu.js');const nom=u=>{const[a,q]=u.split('?');let n=a==='/'?'index':a.replace(/^\/(products|collections|pages)\//,(m,k)=>({products:'p-',collections:'c-',pages:'t-'}[k])).replace(/^\//,'');return n+'.html'+(q?'?'+q:'')};
+const img=f=>f=='carte'?'../src/p01.bin':fs.existsSync(__dirname+'/prod/'+f+'.webp')?'../prod/'+f+'.webp':'../src/'+f+'.bin';
+const tete=`<style>@font-face{font-family:Jost;src:url(../polices/jost.woff2);font-weight:100 900}@font-face{font-family:'Playfair Display';src:url(../polices/playfair.woff2);font-weight:400 900}@font-face{font-family:'Playfair Display';src:url(../polices/playfair-i.woff2);font-weight:400 900;font-style:italic}</style>`;
+const r=R({img,lien:nom,actif:n=>n,tete});const w=(n,h)=>fs.writeFileSync(S+'/'+n+'.html',h);
+fs.copyFileSync('theme/assets/att.css',S+'/att.css');fs.copyFileSync('theme/assets/att.js',S+'/att.js');
+w('index',r.page('index'));
+for(const x of r.prods)w('p-'+x.handle,r.page(x.suffixe?'product.'+x.suffixe:'product',{type:'product',titre:x.title,ctx:{product:x}}));
+for(const k in r.coll)w('c-'+k,r.page('collection',{type:'collection',titre:r.coll[k].title,ctx:{collection:r.coll[k]}}));
+for(const[,h,t,b]of r.D.pages)w('t-'+h,r.page(h=='contact'?'page.contact':'page',{type:'page',titre:t,ctx:{page:{title:t,handle:h,content:b||'<p>À compléter</p>'}}}));
+const a=r.prods[0],b=r.prods[1],li=(x,v,pr,q,f,o)=>({key:x.id+':1',url:x.url,image:v.image||x.featured_image,product:x,variant:v,properties:pr,quantity:q,final_line_price:f,original_line_price:o});
+const cart={item_count:3,total_price:5280,original_total_price:5770,items:[li(a,a.variants[1],[['Prénom 1','LÉA'],['Prénom 2','HUGO']],1,1645,1890),li(a,a.variants[2],[['Prénom 1','LÉA'],['Prénom 2','HUGO']],1,1645,1890),li(b,b.variants[0],[],1,1990,1990)]};
+w('cart',r.page('cart',{type:'cart',titre:'Panier',cart}));w('cart-vide',r.page('cart',{type:'cart',titre:'Panier'}));
+w('search',r.page('search',{type:'search',titre:'Recherche',ctx:{search:{performed:true,terms:'prénom',results:r.prods.slice(0,5),results_count:5}}}));
+w('404',r.page('404',{type:'404',titre:'Page introuvable'}));w('password',r.page('password',{type:'password'}));w('list',r.page('list-collections',{type:'list-collections',titre:'Rayons'}));
+console.log(fs.readdirSync(S).length,'fichiers',Math.round(fs.statSync(S+'/index.html').size/1024)+' Ko accueil');
