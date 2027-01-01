@@ -36,15 +36,28 @@ Une commande passe de « Argent en route » à « À commander maintenant » qua
 
 ## Stock
 
-La boutique montre « Disponible », puis le nombre exact à partir de 20 pièces (réglage `stock_bas` du thème), puis « Épuisé ».
+La boutique montre « Disponible », puis le nombre exact quand il en reste 20 ou moins (réglage `stock_bas` du thème), puis « Épuisé ».
 Le nombre vient de Shopify, qui doit donc toujours être celui du fournisseur :
 
-1. enregistrer la réponse de chaque annonce ;
-2. lire dans Shopify la quantité de chaque choix, et les pièces payées mais pas encore commandées au fournisseur ;
-3. `python3 -I stock.py couts.json shopify.txt annonce1.json …` ;
-4. envoyer la liste avec `inventorySetQuantities` (motif `correction`, `changeFromQuantity` = la quantité lue) ;
-5. une lettre ou une écriture presque épuisée va dans `sans` de la question, dans `attache.fiche` : `{ n: 'Lettre', t: 'lettre', sans: ['Q'] }` ;
-6. mettre à jour `stock_le` dans `prive/couts` et `stock` dans `boutique/publie.infos`.
+1. Lire `prive/couts` dans un fichier (`couts.txt`), puis `python3 -I stock.py couts.txt` : il dit quelles annonces relire. Boutique en ligne : ajouter `--ouverte`. Une annonce est relue chaque semaine ; si la boutique est en ligne, tous les 2 jours sous 1 000 pièces et chaque jour à 100 pièces ou moins.
+2. Relire chaque annonce. La page enregistre ses réponses dans un fichier, à garder tel quel.
+3. Lire dans Shopify la quantité de chaque choix, et les pièces des commandes ouvertes sans l'étiquette `commande-fournisseur`. Écrire `shopify.txt`, une ligne par choix : `numéro quantité en_attente`.
+4. `python3 -I stock.py couts.txt shopify.txt annonce1.json … --lieu=NUMERO` donne tout ce qu'il faut écrire.
+5. Dans Shopify, avec un numéro neuf (UUID) à chaque envoi :
+
+   ```graphql
+   mutation ($input: InventorySetQuantitiesInput!) {
+     inventorySetQuantities(input: $input) @idempotent(key: "UUID") {
+       inventoryAdjustmentGroup { id }
+       userErrors { code field message }
+     }
+   }
+   ```
+
+   avec `{ "input": { "name": "available", "reason": "correction", "quantities": [la liste] } }`. Refus « stale » : relire les quantités et recommencer.
+6. Dans `prive/couts`, fusionner le bloc donné (`ifVersion`), avec `stock_le` à la même date si toutes les annonces ont été relues.
+7. « SANS » : mettre la liste dans `sans` de chaque question de lettre ou d'écriture de `attache.fiche` : `{ n: 'Ta lettre', t: 'lettre', sans: ['Q'] }`. Liste vide : retirer `sans`. Relire la fiche juste avant et envoyer `compareDigest`.
+8. « STOCK MINCE » ou « OPTION DISPARUE » : chercher le même bijou chez un autre vendeur, avec au moins 500 pièces par choix.
 
 ## Passage automatique
 

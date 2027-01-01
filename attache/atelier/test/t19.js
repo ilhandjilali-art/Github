@@ -4,7 +4,7 @@ let ko = 0;
 const dit = (ok, t) => { console.log((ok ? 'ok  ' : 'KO  ') + t); if (!ok) ko++; };
 /* coûts et options inventés pour l'essai */
 const COUTS = { stock_le: '2027-01-01T20:00:00Z', taxe: 6, duo: 15.5, produits: {
-  '17031891190105': { lien: 'https://fr.aliexpress.com/item/1.html', port: 3.5, article: 3, cout: 12.5, options: { 11: { nom: 'Green / gold | Engraved', en: 'Green / gold', sku: '901', article: 3 }, 12: { nom: 'Black / gold | Engraved', en: 'Black / gold', sku: '902', article: 3 } } },
+  '17031891190105': { lien: 'https://fr.aliexpress.com/item/1.html', vu: '2027-01-05T08:00:00Z', port: 3.5, article: 3, cout: 12.5, options: { 11: { nom: 'Green / gold | Engraved', en: 'Green / gold', sku: '901', article: 3 }, 12: { nom: 'Black / gold | Engraved', en: 'Black / gold', sku: '902', article: 3 } } },
   '17032105623897': { lien: 'https://fr.aliexpress.com/item/2.html', port: 2.5, article: 4.5, cout: 13, options: { 21: { nom: 'Gold | 40cm', article: 4.5, choix: { Ronde: { nom: '7', sku: '921' }, Fine: { nom: '9', sku: '922' } } } } },
   '17032105558361': { lien: 'https://fr.aliexpress.com/item/3.html', port: 3, article: 2, cout: 11, options: { 31: { nom: 'Or', en: 'Gold', article: 2, lettre: '90000000000000001' } } },
   '17032105656665': { lien: 'https://fr.aliexpress.com/item/4.html', port: 3, article: 2.5, cout: 11.5, options: { 41: { nom: '2 cordons', en: '2 cords', article: 2.5, lettres: { 'Rouge, lettre dorée': ['Or', '90000000000000101', 'red cord, gold letter'], 'Noir, lettre argentée': ['Acier', '90000000000000201', 'black cord, steel letter'] } } } },
@@ -106,6 +106,8 @@ const menu = async (o, t) => { await o.g.click('#b-menu'); await o.p(250); await
       await o.g.click('#fiche .lg:has-text("Bracelets aimantés")'); await o.p(300); t = await texte(o);
       dit(/Ce qu’il reste chez le fournisseur \/ Argenté \/ 8 \/ Doré \/ Épuisé \/ Vérifié chez lui le 1er janvier\. À 20 ou moins/.test(t), 'fiche : 8 restants et un coloris épuisé');
       await o.g.evaluate(() => document.querySelector('.stk').scrollIntoView({ block: 'center' })); await o.p(150); await o.s('c5');
+      await o.g.evaluate(() => AT.panneaux.bijoux()); await o.p(200); await o.g.click('#fiche .lg:has-text("Bracelet de couple gravé")'); await o.p(300); t = await texte(o);
+      dit(/Vérifié chez lui le 5 janvier\./.test(t), 'chaque bijou a sa date de vérification');
       dit(!(await o.g.evaluate(() => Object.keys(AT.etat.delta).length)), 'ouvrir une fiche ne change rien');
       await o.g.evaluate(() => { Fiche.ferme(); __faux.panne = 'shopify'; }); await menu(o, 'Commandes'); t = await texte(o);
       dit(/Shopify n’est pas connecté à ton compte Claude/.test(t) && /Réessayer/.test(t), 'Shopify déconnecté : message clair');

@@ -15,11 +15,11 @@
   /* stock du fournisseur, coloris par coloris */
   const nombre = (n) => n.toLocaleString('fr-FR');
   const stockDe = (id) => {
-    const l = E.stock(id);
+    const l = E.stock(id), le = E.couts?.produits?.[id]?.vu || E.couts?.stock_le;
     if (!l.length) return null;
     return h('div', { class: 'ch', style: 'margin-top:18px' }, h('span', {}, 'Ce qu’il reste chez le fournisseur'),
       h('div', { class: 'stk' }, l.map(([n, q]) => h('p', { class: q !== null && q <= B.stockBas ? 'est-bas' : '' }, h('span', {}, n || 'En stock'), h('b', {}, q === null ? '?' : q > 0 ? nombre(q) : 'Épuisé')))),
-      h('small', {}, `${E.couts?.stock_le ? `Vérifié chez lui le ${new Date(E.couts.stock_le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }).replace(/^1 /, '1er ')}.` : 'Mis à jour tout seul.'} À ${B.stockBas} ou moins, la boutique affiche le nombre exact.`));
+      h('small', {}, `${le ? `Vérifié chez lui le ${new Date(le).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' }).replace(/^1 /, '1er ')}.` : 'Mis à jour tout seul.'} À ${B.stockBas} ou moins, la boutique affiche le nombre exact.`));
   };
   const finStock = (id) => { const l = E.stock(id).filter(([, q]) => q !== null), bas = l.filter(([, q]) => q <= B.stockBas); return !bas.length ? '' : bas.every(([, q]) => q < 1) && bas.length === l.length ? ' · épuisé' : ` · ${pluriel(bas.length, 'coloris')} presque fini${bas.length > 1 ? 's' : ''}`.replace('coloriss', 'coloris'); };
   const portee = { entete: 'Visible en haut de toutes les pages.', pied: 'Visible en bas de toutes les pages.', fiche: 'Le même texte sert sur toutes les pages de bijoux.', voisins: 'Le même texte sert sur toutes les pages de bijoux.', aide: 'Le même texte sert sur toutes les pages de bijoux.', faq2: 'Le même texte sert sur toutes les pages de bijoux.' };
